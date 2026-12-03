@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#102f62">
   <title>PU Pedia | Student Service Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
       --navy: #102f62;
@@ -2233,5 +2236,184 @@
     fetchLiveRate();
     initParticles();
   </script>
+<style id="pupedia-expressive-pack">
+  :root {
+    --font-sans: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --ease-spring: cubic-bezier(0.2, 0.95, 0.25, 1);
+    --ease-snappy: cubic-bezier(0.34, 1.35, 0.64, 1);
+  }
+
+  body, button, input, select, textarea {
+    font-family: var(--font-sans) !important;
+  }
+
+  /* Transisi halaman & elemen anak berurutan (stagger) */
+  .page {
+    display: none;
+  }
+  .page.active {
+    display: block;
+    animation: pageExpressiveIn 0.46s var(--ease-spring) both;
+    transform-origin: 50% 8%;
+  }
+  @keyframes pageExpressiveIn {
+    0% {
+      opacity: 0;
+      transform: translate3d(0, 22px, 0) scale(0.982);
+    }
+    100% {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+  }
+
+  .page.active .welcome,
+  .page.active .hero,
+  .page.active .tour-intro,
+  .page.active .travel-hero {
+    animation: itemPopUp 0.42s var(--ease-spring) both;
+  }
+  .page.active .metrics > .metric,
+  .page.active .service-grid > .service,
+  .page.active .city-stock > .city-card,
+  .page.active .operator-grid > .operator,
+  .page.active .product-grid > .product,
+  .page.active .tour-grid > .tour-card,
+  .page.active .grid-2 > *,
+  .page.active .table-wrap {
+    animation: itemPopUp 0.45s var(--ease-spring) both;
+  }
+
+  .page.active :nth-child(1) { animation-delay: 0.02s; }
+  .page.active :nth-child(2) { animation-delay: 0.06s; }
+  .page.active :nth-child(3) { animation-delay: 0.10s; }
+  .page.active :nth-child(4) { animation-delay: 0.14s; }
+  .page.active :nth-child(5) { animation-delay: 0.18s; }
+  .page.active :nth-child(6) { animation-delay: 0.22s; }
+
+  @keyframes itemPopUp {
+    0% {
+      opacity: 0;
+      transform: translate3d(0, 16px, 0) scale(0.965);
+    }
+    100% {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+  }
+
+  /* Gerakan orb & chip di hero */
+  .hero-orb {
+    animation: orbFloat 4.2s ease-in-out infinite;
+  }
+  .float-chip.one {
+    animation: chipDriftA 3.6s ease-in-out infinite;
+  }
+  .float-chip.two {
+    animation: chipDriftB 4s ease-in-out infinite;
+  }
+  @keyframes orbFloat {
+    0%, 100% { transform: rotate(7deg) translateY(0); }
+    50% { transform: rotate(11deg) translateY(-7px); }
+  }
+  @keyframes chipDriftA {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+  }
+  @keyframes chipDriftB {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(5px); }
+  }
+
+  /* Tombol, navigasi & kartu lebih hidup */
+  .btn {
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.22s var(--ease-snappy), box-shadow 0.22s var(--ease-spring), filter 0.2s ease !important;
+  }
+  .btn:hover:not(:disabled) {
+    transform: translate3d(0, -3px, 0) scale(1.02) !important;
+    box-shadow: 0 12px 24px rgba(16, 47, 98, 0.22) !important;
+  }
+  .btn:active:not(:disabled) {
+    transform: translate3d(0, 0, 0) scale(0.95) !important;
+  }
+
+  .service:hover,
+  .city-card:hover,
+  .operator:hover,
+  .product:hover,
+  .tour-card:hover {
+    transform: translate3d(0, -5px, 0) scale(1.012) !important;
+  }
+
+  .nav button {
+    transition: transform 0.22s var(--ease-snappy), background-color 0.2s ease, color 0.2s ease !important;
+  }
+  .nav button:hover {
+    transform: translate3d(5px, 0, 0) !important;
+  }
+  .nav button.active {
+    transform: translate3d(3px, 0, 0);
+  }
+
+  /* Modal & slide tour lebih luwes */
+  .login-overlay.show .login-box,
+  .modal-back.show .modal,
+  .tour-modal-back.show .tour-modal {
+    animation: modalSpringIn 0.36s var(--ease-spring) both;
+  }
+  @keyframes modalSpringIn {
+    0% {
+      opacity: 0;
+      transform: translate3d(0, 22px, 0) scale(0.94);
+    }
+    100% {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+  }
+
+  .tour-slide.active {
+    animation: slideSwipeIn 0.34s var(--ease-spring) both;
+  }
+  @keyframes slideSwipeIn {
+    0% {
+      opacity: 0;
+      transform: translate3d(20px, 0, 0) scale(0.985);
+    }
+    100% {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .page.active,
+    .page.active *,
+    .hero-orb,
+    .float-chip,
+    .login-overlay.show .login-box,
+    .modal-back.show .modal,
+    .tour-modal-back.show .tour-modal,
+    .tour-slide.active {
+      animation: none !important;
+    }
+  }
+</style>
+
+<script>
+  // Efek klik membal (tap bounce) ringan pada tombol & kartu interaktif
+  document.addEventListener('pointerdown', (e) => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const btn = e.target.closest('button, .service, .city-card, .operator');
+    if (!btn || btn.disabled) return;
+    btn.style.willChange = 'transform';
+    clearTimeout(btn._tapTimer);
+    btn._tapTimer = setTimeout(() => {
+      btn.style.willChange = '';
+    }, 320);
+  }, { passive: true });
+</script>
 </body>
 </html>
