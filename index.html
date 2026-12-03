@@ -1,0 +1,2237 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#102f62">
+  <title>PU Pedia | Student Service Platform</title>
+  <style>
+    :root {
+      --navy: #102f62;
+      --blue: #2868d7;
+      --blue2: #4b8cf0;
+      --sky: #eaf2ff;
+      --yellow: #ffd45a;
+      --ink: #17243a;
+      --muted: #5c6b82;
+      --line: #e4eaf3;
+      --bg: #f5f7fb;
+      --white: #ffffff;
+      --surface-soft: #f2f6fc;
+      --green: #147a55;
+      --red: #c94a4a;
+      --content-max: 1320px;
+      --radius-card: 18px;
+      --shadow: 0 14px 36px rgba(20, 45, 88, 0.08);
+      --ease: cubic-bezier(0.22, 0.75, 0.22, 1);
+    }
+
+    body.dark {
+      --ink: #ebf1fa;
+      --muted: #a6b5cc;
+      --line: #28374d;
+      --bg: #0c1422;
+      --white: #131f31;
+      --surface-soft: #19283e;
+      --green: #38c490;
+      --red: #f27b7b;
+      --shadow: 0 16px 42px rgba(0, 0, 0, 0.42);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 12% 8%, rgba(105, 157, 236, 0.11), transparent 34%),
+        radial-gradient(ellipse at 90% 70%, rgba(91, 194, 174, 0.09), transparent 30%),
+        var(--bg);
+      color: var(--ink);
+      font: 14px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    body.dark {
+      background:
+        radial-gradient(ellipse at 12% 8%, rgba(68, 117, 194, 0.16), transparent 34%),
+        radial-gradient(ellipse at 90% 70%, rgba(39, 135, 123, 0.1), transparent 30%),
+        var(--bg);
+    }
+
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 3px solid rgba(75, 140, 240, 0.45);
+      outline-offset: 2px;
+    }
+
+    #particles {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: 0.55;
+    }
+
+    .welcome-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: linear-gradient(135deg, #0d2852, #1d4c8e 58%, #3b78c7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      color: #fff;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+    .welcome-overlay.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .welcome-inner { text-align: center; max-width: 560px; }
+    .welcome-mark {
+      width: 72px;
+      height: 72px;
+      border-radius: 22px;
+      margin: 0 auto 18px;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 26px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+    .welcome-eyebrow { font-size: 11px; letter-spacing: 1.8px; color: #d4e5ff; font-weight: 800; }
+    .welcome-inner h1 { font-size: clamp(30px, 6vw, 46px); line-height: 1.08; letter-spacing: -1.5px; margin: 12px 0; color: #fff; }
+    .welcome-inner p { font-size: 14px; color: #dce9ff; line-height: 1.75; margin: 0 auto 24px; }
+
+    .app { min-height: 100vh; }
+
+    .sidebar {
+      position: fixed;
+      inset: 0 auto 0 0;
+      width: 252px;
+      background: var(--white);
+      border-right: 1px solid var(--line);
+      padding: 22px 16px;
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s var(--ease), background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .brand { display: flex; align-items: center; gap: 11px; padding: 0 8px 24px; }
+    .logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, #153b79, #4288ef);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 900;
+      box-shadow: 0 8px 20px rgba(40, 104, 215, 0.25);
+      flex: none;
+    }
+    .brand b { display: block; font-size: 20px; letter-spacing: -0.6px; color: var(--ink); }
+    .brand small { display: block; font-size: 10px; color: var(--muted); letter-spacing: 0.6px; font-weight: 700; }
+
+    .nav-label { font-size: 11px; color: var(--muted); font-weight: 800; letter-spacing: 1px; padding: 14px 12px 6px; }
+    .nav { display: grid; gap: 5px; }
+    .nav button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      text-align: left;
+      min-height: 42px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+    .nav button .ico { width: 22px; text-align: center; font-size: 16px; }
+    .nav button:hover { background: var(--surface-soft); color: var(--blue); transform: translateX(2px); }
+    .nav button.active {
+      background: rgba(40, 104, 215, 0.12);
+      color: var(--blue);
+      box-shadow: inset 3px 0 var(--blue);
+    }
+
+    .sidebar-bottom { margin-top: auto; }
+    .help-card {
+      background: linear-gradient(145deg, #12366f, #2868c7);
+      border-radius: 16px;
+      padding: 15px;
+      color: #fff;
+      margin: 12px 2px 12px;
+    }
+    .help-card b { font-size: 13px; display: block; }
+    .help-card p { font-size: 12px; color: #dbe7ff; margin: 5px 0 11px; line-height: 1.5; }
+    .help-card button {
+      background: #fff;
+      color: #102f62;
+      border: 0;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      width: 100%;
+    }
+
+    .main { margin-left: 252px; min-height: 100vh; }
+
+    .topbar {
+      height: 70px;
+      background: var(--white);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 clamp(16px, 3vw, 40px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .crumb-wrap { display: flex; align-items: center; gap: 10px; }
+    .mobile-head {
+      display: none;
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+      color: var(--blue);
+      border-radius: 10px;
+      width: 38px;
+      height: 38px;
+      font-size: 16px;
+    }
+    .crumb { font-size: 13px; color: var(--muted); }
+    .crumb strong { color: var(--ink); }
+
+    .top-actions { display: flex; align-items: center; gap: 10px; }
+    .icon-btn {
+      border: 1px solid var(--line);
+      background: var(--white);
+      color: var(--ink);
+      border-radius: 12px;
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      position: relative;
+      font-size: 15px;
+    }
+    .cart-badge {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      background: var(--red);
+      color: #fff;
+      border-radius: 99px;
+      font-size: 10px;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+    }
+    .cart-badge.show { display: inline-flex; }
+
+    .profile-btn {
+      border: 1px solid var(--line);
+      background: var(--white);
+      color: var(--ink);
+      border-radius: 13px;
+      padding: 5px 12px 5px 6px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      text-align: left;
+    }
+    .avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: rgba(40, 104, 215, 0.14);
+      color: var(--blue);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 12px;
+      flex: none;
+    }
+    .profile-btn b { font-size: 12px; display: block; }
+    .profile-btn small { font-size: 11px; color: var(--muted); display: block; }
+
+    .content { max-width: var(--content-max); margin: 0 auto; padding: 30px clamp(16px, 3vw, 40px) 64px; position: relative; }
+    .page { display: none; }
+    .page.active { display: block; animation: pageIn 0.32s var(--ease) both; }
+    @keyframes pageIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    .welcome { display: flex; justify-content: space-between; align-items: flex-end; gap: 18px; margin-bottom: 22px; }
+    .eyebrow { font-size: 11px; color: var(--blue); font-weight: 800; letter-spacing: 1px; text-transform: uppercase; display: inline-block; }
+    .welcome h1 { font-size: clamp(26px, 3vw, 34px); line-height: 1.15; letter-spacing: -1px; margin: 6px 0; color: var(--ink); }
+    .welcome p { margin: 0; color: var(--muted); font-size: 13px; max-width: 660px; }
+    .date-pill {
+      background: var(--white);
+      border: 1px solid var(--line);
+      padding: 9px 13px;
+      border-radius: 12px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: 22px;
+      padding: clamp(24px, 3.5vw, 36px);
+      background: linear-gradient(112deg, #102f62 0%, #1c4d99 55%, #3e7ddd 100%);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 215px;
+      box-shadow: var(--shadow);
+    }
+    .hero-copy { position: relative; z-index: 2; max-width: 560px; }
+    .hero-tag {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      color: #e3eeff;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 6px 11px;
+      border-radius: 99px;
+      display: inline-block;
+    }
+    .hero h2 { font-size: clamp(24px, 3vw, 34px); line-height: 1.15; letter-spacing: -0.8px; margin: 12px 0 8px; color: #fff; }
+    .hero p { font-size: 13px; color: #dce9ff; max-width: 460px; margin: 0 0 18px; }
+
+    .btn {
+      border: 0;
+      border-radius: 12px;
+      min-height: 40px;
+      padding: 10px 15px;
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      text-decoration: none;
+      transition: transform 0.18s var(--ease), box-shadow 0.18s var(--ease), background-color 0.18s ease;
+    }
+    .btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(19, 45, 85, 0.16); }
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .primary { background: var(--blue); color: #fff; }
+    .hero .primary, .yellow { background: var(--yellow); color: #352900; }
+    .secondary { background: var(--white); border: 1px solid var(--line); color: var(--ink); }
+    .soft { background: rgba(40, 104, 215, 0.12); color: var(--blue); }
+    .small-btn { min-height: 34px; padding: 7px 11px; font-size: 11px; border-radius: 10px; }
+
+    .hero-art { position: relative; width: 200px; height: 150px; z-index: 1; display: grid; place-items: center; flex: none; }
+    .hero-orb {
+      width: 124px;
+      height: 124px;
+      border-radius: 34px;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      display: grid;
+      place-items: center;
+      font-size: 38px;
+      transform: rotate(7deg);
+    }
+    .float-chip {
+      position: absolute;
+      background: #fff;
+      color: #1c355c;
+      border-radius: 11px;
+      padding: 7px 10px;
+      font-size: 11px;
+      font-weight: 800;
+      box-shadow: 0 10px 22px rgba(11, 40, 85, 0.25);
+    }
+    .float-chip.one { top: 6px; right: 0; }
+    .float-chip.two { bottom: 6px; left: 0; }
+
+    .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 18px 0 28px; }
+    .metric, .surface {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow);
+    }
+    .metric { padding: 15px 17px; display: flex; align-items: center; gap: 12px; }
+    .metric-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      display: grid;
+      place-items: center;
+      font-size: 17px;
+      flex: none;
+    }
+    .metric b { font-size: 17px; display: block; color: var(--ink); }
+    .metric small { font-size: 11px; color: var(--muted); display: block; }
+
+    .section-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 15px; margin: 28px 0 14px; }
+    .section-head h2 { font-size: 19px; letter-spacing: -0.4px; margin: 0; color: var(--ink); }
+    .section-head p { font-size: 12px; color: var(--muted); margin: 3px 0 0; }
+    .text-link { border: 0; background: transparent; color: var(--blue); font-size: 12px; font-weight: 800; }
+
+    .service-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .service {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-card);
+      padding: 16px;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      transition: transform 0.22s var(--ease), border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .service:hover { transform: translateY(-3px); border-color: var(--blue2); box-shadow: var(--shadow); }
+    .service-icon {
+      width: 42px;
+      height: 42px;
+      flex: none;
+      border-radius: 13px;
+      background: var(--surface-soft);
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+    }
+    .service b { display: block; font-size: 13px; color: var(--ink); }
+    .service small { font-size: 11px; color: var(--muted); display: block; }
+    .service .arr { margin-left: auto; color: var(--muted); }
+
+    .grid-2 { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 16px; }
+    .surface { padding: 20px; }
+    .surface h3 { font-size: 15px; margin: 0 0 4px; color: var(--ink); }
+    .sub { font-size: 12px; color: var(--muted); margin: 0 0 14px; }
+
+    .quick-list { display: grid; gap: 10px; }
+    .quick-item {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 11px 12px;
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+      border-radius: 12px;
+    }
+    .quick-item .qico { width: 34px; height: 34px; border-radius: 10px; background: var(--white); display: grid; place-items: center; flex: none; }
+    .quick-item b { font-size: 12px; display: block; }
+    .quick-item small { font-size: 11px; color: var(--muted); display: block; }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 99px;
+      background: rgba(20, 122, 85, 0.14);
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .pill.warn { background: rgba(212, 152, 16, 0.16); color: #b57c00; }
+    body.dark .pill.warn { color: #ffd45a; }
+    .pill.blue { background: rgba(40, 104, 215, 0.14); color: var(--blue); }
+    .pill.danger { background: rgba(201, 74, 74, 0.14); color: var(--red); }
+
+    .toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 14px 0; }
+    .search, .select, .field input, .field select, .field textarea {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 12px;
+      background: var(--white);
+      color: var(--ink);
+      font-size: 12px;
+      min-height: 42px;
+    }
+    .search { flex: 1; min-width: 190px; }
+    .field { display: grid; gap: 6px; margin-bottom: 12px; }
+    .field label { font-size: 12px; font-weight: 700; color: var(--ink); }
+    .field textarea { min-height: 80px; resize: vertical; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .field.full { grid-column: 1 / -1; }
+
+    .notice {
+      background: rgba(255, 212, 90, 0.18);
+      border: 1px solid rgba(212, 168, 36, 0.45);
+      color: var(--ink);
+      padding: 12px 14px;
+      border-radius: 13px;
+      font-size: 12px;
+      margin-top: 14px;
+      line-height: 1.6;
+    }
+
+    .steps { display: grid; gap: 12px; }
+    .step { display: flex; gap: 11px; align-items: flex-start; }
+    .step-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: rgba(40, 104, 215, 0.14);
+      color: var(--blue);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 12px;
+      flex: none;
+    }
+    .step b { font-size: 12px; display: block; }
+    .step p { font-size: 11px; color: var(--muted); margin: 2px 0 0; }
+
+    .product-grid, .tour-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+    .product { overflow: hidden; padding: 0; }
+    .product-art {
+      height: 120px;
+      background: var(--surface-soft);
+      display: grid;
+      place-items: center;
+      font-size: 40px;
+      position: relative;
+    }
+    .product-art .stock { position: absolute; top: 10px; left: 10px; }
+    .product-body { padding: 15px; }
+    .product-body h3 { font-size: 13px; margin: 0 0 4px; color: var(--ink); }
+    .product-body p { font-size: 11px; color: var(--muted); margin: 0; }
+    .product-bottom { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; gap: 8px; }
+    .price { font-weight: 900; color: var(--blue); font-size: 14px; }
+
+    .city-stock { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; }
+    .city-card {
+      padding: 14px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      text-align: left;
+      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s var(--ease);
+    }
+    .city-card:hover { transform: translateY(-2px); }
+    .city-card.active { border-color: var(--blue); background: rgba(40, 104, 215, 0.08); }
+    .city-card b { font-size: 13px; display: block; color: var(--ink); }
+    .city-card small { font-size: 11px; color: var(--muted); display: block; }
+    .city-card span { font-size: 11px; font-weight: 800; color: var(--green); display: block; margin-top: 8px; }
+
+    .table-wrap { overflow: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--white); }
+    table { border-collapse: collapse; width: 100%; min-width: 560px; text-align: left; }
+    th, td { padding: 12px 14px; border-bottom: 1px solid var(--line); font-size: 12px; }
+    th { background: var(--surface-soft); color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.4px; }
+    tr:last-child td { border-bottom: 0; }
+
+    .travel-hero {
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      margin-bottom: 16px;
+    }
+    .travel-hero h3 { margin: 0 0 5px; font-size: 17px; color: var(--ink); }
+    .travel-hero p { margin: 0; color: var(--muted); font-size: 12px; max-width: 580px; }
+
+    .operator-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; }
+    .operator { padding: 16px; text-align: left; }
+    .operator.selected { border-color: var(--blue); box-shadow: 0 0 0 2px rgba(40, 104, 215, 0.2); }
+    .operator .op-icon { font-size: 26px; }
+    .operator h3 { margin: 8px 0 4px; font-size: 14px; color: var(--ink); }
+    .operator p { font-size: 12px; color: var(--muted); margin: 0; }
+    .detail-list { display: grid; gap: 8px; margin: 12px 0 16px; }
+    .detail-row { font-size: 12px; color: var(--muted); display: flex; gap: 8px; }
+    .detail-row b { color: var(--ink); }
+
+    .chart-box {
+      background: linear-gradient(145deg, #102f62, #1c559e);
+      color: #fff;
+      border-radius: 18px;
+      padding: 20px;
+      overflow: hidden;
+    }
+    .chart-box h3 { margin: 0; font-size: 15px; color: #fff; }
+    .chart-box p { font-size: 12px; color: #d5e4ff; margin: 4px 0 12px; }
+    .chart-value { font-size: 26px; font-weight: 900; letter-spacing: -0.6px; }
+    .chart-value small { font-size: 11px; color: #d2e1fa; font-weight: 600; }
+    .chart-canvas { width: 100%; height: 155px; display: block; margin-top: 8px; }
+    .chart-labels { display: flex; justify-content: space-between; font-size: 11px; color: #c4d9f7; margin-top: 4px; }
+
+    .puker-result {
+      padding: 13px 14px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      margin: 12px 0;
+    }
+    .puker-result small { font-size: 11px; color: var(--muted); display: block; font-weight: 700; }
+    .puker-result .val { font-size: 22px; font-weight: 900; color: var(--blue); margin: 2px 0; }
+
+    .tour-intro {
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 24px;
+      background: var(--white);
+      margin-bottom: 18px;
+    }
+    .tour-intro h2 { font-size: clamp(21px, 2.5vw, 28px); letter-spacing: -0.6px; margin: 7px 0; color: var(--ink); }
+    .tour-intro p { color: var(--muted); max-width: 760px; margin: 0; font-size: 13px; line-height: 1.7; }
+    .tour-art { height: 155px; background: var(--surface-soft); font-size: 50px; display: grid; place-items: center; position: relative; }
+
+    .login-overlay, .modal-back, .tour-modal-back {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 19, 39, 0.65);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .login-overlay.show, .modal-back.show, .tour-modal-back.show { display: flex; }
+
+    .login-box, .modal {
+      background: var(--white);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      width: min(440px, 100%);
+      max-height: 90vh;
+      overflow: auto;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .modal { max-width: 490px; }
+    .login-box h2, .modal h3 { margin: 0 0 6px; color: var(--ink); }
+    .login-box > p, .modal > p { font-size: 12px; color: var(--muted); margin: 0 0 14px; }
+    .login-tabs { display: flex; background: var(--surface-soft); border-radius: 11px; padding: 4px; margin: 14px 0; }
+    .login-tabs button { flex: 1; border: 0; background: transparent; padding: 8px; border-radius: 8px; font-size: 12px; font-weight: 800; color: var(--muted); }
+    .login-tabs button.active { background: var(--white); color: var(--blue); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08); }
+    .login-foot { font-size: 11px; color: var(--muted); margin-top: 12px; line-height: 1.5; }
+    .close-login { float: right; border: 1px solid var(--line); background: var(--surface-soft); color: var(--ink); border-radius: 9px; width: 32px; height: 32px; font-size: 16px; }
+    .modal-actions { display: flex; gap: 10px; margin-top: 16px; }
+    .modal-actions button { flex: 1; }
+
+    .tour-modal {
+      width: min(820px, 100%);
+      max-height: 92vh;
+      overflow: auto;
+      background: var(--bg);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+    }
+    .tour-modal-head {
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 3;
+      background: var(--white);
+      border-bottom: 1px solid var(--line);
+    }
+    .tour-modal-head h2 { font-size: 17px; margin: 0; color: var(--ink); }
+    .tour-close { border: 1px solid var(--line); background: var(--surface-soft); color: var(--ink); width: 35px; height: 35px; border-radius: 10px; font-size: 20px; }
+    .tour-slides { padding: 20px; min-height: 340px; }
+    .tour-slide { display: none; }
+    .tour-slide.active { display: block; }
+    .tour-cover {
+      min-height: 180px;
+      border-radius: 18px;
+      padding: 22px;
+      color: #fff;
+      background: linear-gradient(120deg, #123469, #3977c9);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+    .tour-cover h3 { font-size: 24px; line-height: 1.15; margin: 8px 0; color: #fff; }
+    .tour-cover p { color: #dbe9ff; font-size: 12px; margin: 0; }
+    .tour-cover .big-emoji { font-size: 56px; flex: none; }
+    .slide-title { font-size: 19px; margin: 6px 0 10px; letter-spacing: -0.4px; color: var(--ink); }
+    .slide-lead { font-size: 12px; color: var(--muted); margin: 0 0 14px; line-height: 1.65; }
+    .itinerary, .benefit-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .facility-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .day-card, .benefit-card, .facility {
+      padding: 13px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--white);
+      font-size: 12px;
+    }
+    .day-card b, .benefit-card b { font-size: 12px; display: block; margin-bottom: 4px; color: var(--ink); }
+    .day-card p, .benefit-card p { font-size: 11px; color: var(--muted); margin: 0; }
+    .benefit-card { display: flex; gap: 10px; align-items: flex-start; }
+    .benefit-card span { font-size: 20px; }
+    .facility::before { content: "✓ "; color: var(--green); font-weight: 900; }
+    .tour-alert {
+      background: rgba(255, 212, 90, 0.18);
+      color: var(--ink);
+      border: 1px solid rgba(212, 168, 36, 0.45);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 11px;
+      margin-top: 12px;
+    }
+    .tour-controls {
+      padding: 14px 20px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      position: sticky;
+      bottom: 0;
+      background: var(--white);
+    }
+    .slide-dots { display: flex; gap: 6px; align-items: center; flex: 1; justify-content: center; }
+    .slide-dot { height: 7px; width: 7px; border-radius: 9px; border: 0; background: var(--line); padding: 0; }
+    .slide-dot.active { width: 22px; background: var(--blue); }
+    .slide-count { font-size: 11px; color: var(--muted); min-width: 40px; text-align: center; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translate(-50%, 24px);
+      opacity: 0;
+      pointer-events: none;
+      background: var(--navy);
+      color: #fff;
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 600;
+      z-index: 150;
+      transition: transform 0.25s var(--ease), opacity 0.25s ease;
+      box-shadow: var(--shadow);
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    .empty { padding: 24px; text-align: center; color: var(--muted); font-size: 12px; }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 16px clamp(16px, 3vw, 40px);
+      color: var(--muted);
+      font-size: 11px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 1000px) {
+      .sidebar { width: 224px; }
+      .main { margin-left: 224px; }
+      .metrics { grid-template-columns: repeat(2, 1fr); }
+      .product-grid, .tour-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 720px) {
+      .sidebar { transform: translateX(-100%); box-shadow: 10px 0 35px rgba(16, 47, 98, 0.2); }
+      .sidebar.open { transform: translateX(0); }
+      .main { margin-left: 0; }
+      .mobile-head { display: grid; place-items: center; }
+      .date-pill { display: none; }
+      .welcome { flex-direction: column; align-items: flex-start; }
+      .service-grid, .product-grid, .tour-grid, .city-stock { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .grid-2, .operator-grid, .form-grid, .itinerary, .benefit-grid, .facility-list { grid-template-columns: 1fr; }
+      .hero-art { width: 110px; }
+      .hero-orb { width: 84px; height: 84px; border-radius: 24px; font-size: 28px; }
+      .float-chip { font-size: 9px; padding: 5px 7px; }
+      .profile-btn > span:last-child { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+      #particles { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="particles"></canvas>
+
+  <div class="welcome-overlay" id="welcomeOverlay">
+    <div class="welcome-inner">
+      <div class="welcome-mark">PU</div>
+      <div class="welcome-eyebrow">PPI MAROKO PRESENTS</div>
+      <h1>Semua kebutuhan,<br>satu pintu.</h1>
+      <p>Lebih dekat dengan layanan, perjalanan, dan kehidupan pelajar Indonesia di Maroko. Selamat datang di PU Pedia.</p>
+      <button class="btn yellow" onclick="enterPupedia()">Jelajahi PU Pedia <span>→</span></button>
+      <div style="font-size:11px;color:#c4d9fa;margin-top:18px;letter-spacing:0.5px">YOUR EVERYDAY COMPANION IN MOROCCO</div>
+    </div>
+  </div>
+
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="Navigasi utama">
+      <div class="brand">
+        <div class="logo">PU</div>
+        <div><b>PU Pedia</b><small>STUDENT SERVICE PLATFORM</small></div>
+      </div>
+      <div class="nav-label">MENU UTAMA</div>
+      <nav class="nav">
+        <button class="active" data-page="dashboard"><span class="ico">⌂</span>Beranda</button>
+        <button data-page="market"><span class="ico">▦</span>PU Market</button>
+        <button data-page="travel"><span class="ico">↗</span>Tiket &amp; Perjalanan</button>
+        <button data-page="puker"><span class="ico">⇄</span>PUKER</button>
+        <button data-page="digital"><span class="ico">▣</span>PU-Pay &amp; Digital</button>
+        <button data-page="merch"><span class="ico">◇</span>Merchandise</button>
+        <button data-page="tour"><span class="ico">⌖</span>Morocco Tour</button>
+      </nav>
+      <div class="nav-label">AKUN &amp; BANTUAN</div>
+      <div class="nav">
+        <button onclick="openLogin()"><span class="ico">♙</span>Masuk / Daftar</button>
+        <button onclick="showToast('Pusat bantuan akan dihubungkan pada tahap berikutnya.')"><span class="ico">?</span>Pusat Bantuan</button>
+      </div>
+      <div class="sidebar-bottom">
+        <div class="help-card">
+          <b>Butuh bantuan?</b>
+          <p>Temukan admin layanan yang tepat untuk kebutuhanmu.</p>
+          <button onclick="showToast('Kontak bantuan akan ditambahkan setelah admin terkonfirmasi.')">Hubungi layanan</button>
+        </div>
+        <div style="font-size:11px;color:var(--muted);padding:0 10px">PU Pedia · Rekonstruksi v3.0</div>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <div class="crumb-wrap">
+          <button class="mobile-head" onclick="toggleSidebar()" aria-label="Buka menu navigasi">☰</button>
+          <div class="crumb">PU Pedia <span style="color:var(--muted)">/</span> <strong id="crumb">Beranda</strong></div>
+        </div>
+        <div class="top-actions">
+          <button class="icon-btn" onclick="openCartModal()" title="Keranjang Belanja" aria-label="Keranjang belanja">
+            🛒 <span class="cart-badge" id="cartBadge">0</span>
+          </button>
+          <button class="icon-btn" id="themeToggle" onclick="toggleTheme()" aria-label="Ganti mode tampilan" title="Ganti mode tampilan">☾</button>
+          <button class="icon-btn" onclick="showToast('Notifikasi belum diaktifkan pada versi demo.')" aria-label="Notifikasi">🔔</button>
+          <button class="profile-btn" onclick="openLogin()" aria-label="Profil dan akun">
+            <span class="avatar" id="avatar">GU</span>
+            <span><b id="userLabel">Pengunjung</b><small id="userSub">Masuk ke akun</small></span>
+          </button>
+        </div>
+      </header>
+
+      <main class="content">
+        <section class="page active" id="dashboard">
+          <div class="welcome">
+            <div>
+              <div class="eyebrow">Halo, selamat datang 👋</div>
+              <h1>Semua kebutuhan, satu pintu.</h1>
+              <p>Platform layanan untuk menemani aktivitas pelajar Indonesia selama di Maroko.</p>
+            </div>
+            <div class="date-pill">🇲🇦 MOROCCO · PU PEDIA</div>
+          </div>
+          <div class="hero">
+            <div class="hero-copy">
+              <span class="hero-tag">YOUR STUDENT SERVICE HUB</span>
+              <h2>Lebih mudah mengurus<br>kebutuhan di Maroko.</h2>
+              <p>Mulai dari belanja kebutuhan harian, perjalanan antarkota, layanan digital, hingga eksplorasi Maroko.</p>
+              <button class="btn primary" onclick="navigate('market')">Jelajahi layanan <span>→</span></button>
+            </div>
+            <div class="hero-art">
+              <div class="hero-orb">✦</div>
+              <div class="float-chip one">🛍️ Everyday needs</div>
+              <div class="float-chip two">🇲🇦 Made for students</div>
+            </div>
+          </div>
+          <div class="metrics">
+            <div class="metric"><div class="metric-icon">▦</div><div><b>6 layanan</b><small>Terintegrasi dalam satu hub</small></div></div>
+            <div class="metric"><div class="metric-icon">⌖</div><div><b>Multi-kota</b><small>Jangkauan layanan Maroko</small></div></div>
+            <div class="metric"><div class="metric-icon">♙</div><div><b>Akun pengguna</b><small>Profil dan riwayat demo</small></div></div>
+            <div class="metric"><div class="metric-icon">◷</div><div><b>24/7 akses</b><small>Jelajahi katalog kapan saja</small></div></div>
+          </div>
+          <div class="section-head"><div><h2>Jelajahi layanan</h2><p>Pilih kategori sesuai kebutuhanmu.</p></div></div>
+          <div class="service-grid">
+            <button class="service" onclick="navigate('market')"><span class="service-icon">🛒</span><span><b>PU Market</b><small>Kebutuhan harian &amp; stok kota</small></span><span class="arr">→</span></button>
+            <button class="service" onclick="navigate('travel')"><span class="service-icon">🚄</span><span><b>Tiket &amp; Perjalanan</b><small>Kereta dan bus antarkota</small></span><span class="arr">→</span></button>
+            <button class="service" onclick="navigate('puker')"><span class="service-icon">💱</span><span><b>PUKER</b><small>Penukaran MAD–Rupiah</small></span><span class="arr">→</span></button>
+            <button class="service" onclick="navigate('digital')"><span class="service-icon">📱</span><span><b>PU-Pay</b><small>Pulsa, data, dan digital</small></span><span class="arr">→</span></button>
+            <button class="service" onclick="navigate('merch')"><span class="service-icon">🎽</span><span><b>Merchandise</b><small>Produk resmi PPI Maroko</small></span><span class="arr">→</span></button>
+            <button class="service" onclick="navigate('tour')"><span class="service-icon">🕌</span><span><b>Morocco Tour</b><small>Eksplorasi bersama Nusabia</small></span><span class="arr">→</span></button>
+          </div>
+          <div class="section-head">
+            <div><h2>Aktivitas akun</h2><p>Riwayat permintaan yang dibuat di sesi demo ini.</p></div>
+            <button class="text-link" onclick="navigate('account')">Lihat akun →</button>
+          </div>
+          <div class="surface"><div id="recentActivity" class="empty">Belum ada aktivitas. Coba jelajahi salah satu layanan.</div></div>
+        </section>
+
+        <section class="page" id="market">
+          <div class="welcome">
+            <div><div class="eyebrow">SHOP BY CITY</div><h1>PU Market</h1><p>Temukan kebutuhan harian berdasarkan ketersediaan stok di kotamu.</p></div>
+            <span class="pill warn">● Stok demo</span>
+          </div>
+          <div class="surface">
+            <h3>Pilih kota tempatmu berada</h3>
+            <p class="sub">Setiap kota dikelola admin wilayah. Pilihan kota akan menampilkan katalog stok untuk wilayah tersebut.</p>
+            <div class="city-stock" id="cityCards"></div>
+          </div>
+          <div class="section-head">
+            <div><h2 id="stockHeading">Stok tersedia · Kenitra</h2><p id="stockSub">Data contoh untuk simulasi tampilan katalog.</p></div>
+          </div>
+          <div class="toolbar">
+            <input class="search" id="marketSearch" placeholder="Cari produk, misalnya beras atau mi instan..." oninput="renderStock()">
+            <select class="select" id="stockFilter" onchange="renderStock()">
+              <option value="all">Semua status</option>
+              <option value="ready">Ready stock</option>
+              <option value="low">Stok terbatas</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Produk</th><th>Kategori</th><th>Harga</th><th>Stok</th><th>Status</th><th>Aksi</th></tr></thead>
+              <tbody id="stockRows"></tbody>
+            </table>
+          </div>
+          <div class="notice">Catatan pengembangan: data di atas adalah data contoh untuk memperlihatkan struktur. Pengunjung hanya dapat melihat stok dan mengajukan permintaan.</div>
+        </section>
+
+        <section class="page" id="travel">
+          <div class="welcome">
+            <div><div class="eyebrow">PLAN YOUR JOURNEY</div><h1>Tiket &amp; Perjalanan</h1><p>Pahami pilihan transportasi dan alur pemesanan sebelum mengajukan permintaan.</p></div>
+          </div>
+          <div class="travel-hero">
+            <div><h3>Perjalanan antarkota di Maroko</h3><p>Pilih moda transportasi yang sesuai. Tim admin membantu menindaklanjuti kebutuhan tiket setelah rute dan tanggalmu jelas.</p></div>
+            <span style="font-size:38px">🚆</span>
+          </div>
+          <div class="section-head"><div><h2>Pilih jenis transportasi</h2><p>Kenali layanan sebelum melanjutkan.</p></div></div>
+          <div class="operator-grid">
+            <button class="surface operator selected" id="op-boraq" onclick="selectOperator('boraq')"><div class="op-icon">🚄</div><h3>Al Boraq · TGV</h3><p>Kereta cepat untuk rute tertentu antarkota utama. Cocok untuk perjalanan yang mengutamakan waktu.</p><span class="pill blue" style="margin-top:12px">Kereta cepat</span></button>
+            <button class="surface operator" id="op-oncf" onclick="selectOperator('oncf')"><div class="op-icon">🚆</div><h3>ONCF · Intercity</h3><p>Kereta antarkota untuk menghubungkan berbagai kota dan titik perjalanan di jaringan ONCF.</p><span class="pill blue" style="margin-top:12px">Kereta antarkota</span></button>
+            <button class="surface operator" id="op-markoub" onclick="selectOperator('markoub')"><div class="op-icon">🚌</div><h3>MARKOUB · Bus</h3><p>Pilihan perjalanan menggunakan bus antarkota. Rute dan operator perlu dikonfirmasi saat pemesanan.</p><span class="pill blue" style="margin-top:12px">Bus antarkota</span></button>
+          </div>
+          <div class="grid-2" style="margin-top:16px">
+            <div class="surface" id="operatorDetail"></div>
+            <div class="surface">
+              <h3>Bagaimana prosesnya?</h3>
+              <p class="sub">Kamu tetap bisa bertanya sebelum memutuskan.</p>
+              <div class="steps">
+                <div class="step"><span class="step-num">1</span><div><b>Pilih transportasi</b><p>Pahami karakter layanan dan siapkan rute perjalanan.</p></div></div>
+                <div class="step"><span class="step-num">2</span><div><b>Ajukan detail kebutuhan</b><p>Isi nama, kontak, asal, tujuan, tanggal, dan waktu.</p></div></div>
+                <div class="step"><span class="step-num">3</span><div><b>Diskusi melalui WhatsApp</b><p>Admin mengonfirmasi opsi jadwal, harga, dan ketersediaan.</p></div></div>
+                <div class="step"><span class="step-num">4</span><div><b>Sepakati dan lanjutkan</b><p>Jika cocok, admin mengarahkan proses pembayaran dan tiket.</p></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="notice">Informasi rute, jadwal, kelas, tarif, dan ketersediaan belum tersambung langsung ke sistem operator. Penjelasan di atas adalah gambaran umum layanan.</div>
+        </section>
+
+        <section class="page" id="puker">
+          <div class="welcome">
+            <div><div class="eyebrow">CURRENCY EXCHANGE</div><h1>PUKER</h1><p>Perkirakan nominal penukaran Dirham Maroko dan Rupiah Indonesia.</p></div>
+            <span class="pill blue" id="rateBadge">Kurs Referensi: 1 MAD ≈ Rp1.600</span>
+          </div>
+          <div class="grid-2">
+            <div class="chart-box">
+              <h3>Simulasi konversi</h3>
+              <p>Perbandingan estimasi nominal berdasarkan kurs referensi saat ini.</p>
+              <div class="chart-value" id="chartBig">Rp 1.000.000 <small>target terima</small></div>
+              <canvas id="exchangeChart" class="chart-canvas" aria-label="Grafik estimasi konversi mata uang"></canvas>
+              <div class="chart-labels"><span>20%</span><span>40%</span><span>60%</span><span>80%</span><span>100%</span></div>
+            </div>
+            <div class="surface">
+              <h3>Kalkulator penukaran</h3>
+              <p class="sub">Masukkan jumlah yang ingin kamu terima.</p>
+              <div class="field">
+                <label for="pDirection">Arah penukaran</label>
+                <select id="pDirection" onchange="calcPuker()">
+                  <option value="mad-idr">Saya ingin menerima Rupiah (IDR)</option>
+                  <option value="idr-mad">Saya ingin menerima Dirham (MAD)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="pTarget">Nominal yang ingin diterima</label>
+                <input id="pTarget" type="number" min="0" value="1000000" oninput="calcPuker()">
+              </div>
+              <div class="puker-result">
+                <small>ESTIMASI DANA YANG DIBUTUHKAN</small>
+                <div class="val" id="pResult">625 MAD</div>
+                <div style="font-size:11px;color:var(--muted)" id="pEquation">Rp 1.000.000 ÷ 1.600</div>
+              </div>
+              <button class="btn primary" onclick="pukerConsult()">Konsultasi dengan admin →</button>
+              <div class="notice">Angka kurs merupakan referensi awal/API dan bukan kurs transaksi final. Kurs beli/jual dan biaya akhir wajib dikonfirmasi admin.</div>
+            </div>
+          </div>
+          <div class="section-head"><div><h2>Tangga nominal estimasi</h2><p>Lima tingkat nominal (20% hingga 100% dari target) untuk memudahkan perbandingan.</p></div></div>
+          <div class="surface"><canvas id="barChart" style="width:100%;height:175px;display:block" aria-label="Grafik tangga nominal estimasi"></canvas></div>
+        </section>
+
+        <section class="page" id="digital">
+          <div class="welcome">
+            <div><div class="eyebrow">DIGITAL SERVICES</div><h1>PU-Pay &amp; Layanan Digital</h1><p>Ajukan pulsa, paket data, Wi-Fi, dan kebutuhan pembayaran online.</p></div>
+          </div>
+          <div class="grid-2">
+            <div class="surface">
+              <h3>Ajukan kebutuhan digital</h3>
+              <p class="sub">Isi detail layanan yang kamu perlukan.</p>
+              <div class="field"><label for="dType">Jenis layanan</label><select id="dType"><option>Pulsa Maroc Telecom</option><option>Paket data Maroc Telecom</option><option>Pulsa Inwi</option><option>Paket data Inwi</option><option>Wi-Fi</option><option>Pembayaran online</option></select></div>
+              <div class="field"><label for="dNumber">Nomor telepon / kode pelanggan</label><input id="dNumber" placeholder="Masukkan nomor atau kode"></div>
+              <div class="field"><label for="dAmount">Nominal / detail kebutuhan</label><input id="dAmount" placeholder="Contoh: 20 DH / paket 5 GB"></div>
+              <button class="btn primary" onclick="digitalRequest()">Lanjutkan permintaan →</button>
+            </div>
+            <div class="surface">
+              <h3>Alur layanan</h3>
+              <p class="sub">Permintaan akan ditinjau admin sebelum diproses.</p>
+              <div class="steps">
+                <div class="step"><span class="step-num">1</span><div><b>Pilih layanan</b><p>Tentukan operator dan kebutuhan.</p></div></div>
+                <div class="step"><span class="step-num">2</span><div><b>Isi detail</b><p>Masukkan nomor, kode pelanggan, atau nominal.</p></div></div>
+                <div class="step"><span class="step-num">3</span><div><b>Konfirmasi admin</b><p>Harga dan metode pembayaran dikonfirmasi sebelum proses.</p></div></div>
+              </div>
+              <div class="notice">Daftar denominasi, harga, dan metode pembayaran dikonfirmasi bersama admin sebelum transaksi diproses.</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="page" id="merch">
+          <div class="welcome">
+            <div><div class="eyebrow">OFFICIAL COLLECTION</div><h1>Merchandise PPI</h1><p>Produk resmi dan merchandise komunitas pelajar Indonesia di Maroko.</p></div>
+          </div>
+          <div class="toolbar">
+            <input class="search" id="merchSearch" placeholder="Cari merchandise..." oninput="renderMerch()">
+            <span class="pill blue">Harga katalog awal · MAD</span>
+          </div>
+          <div class="product-grid" id="merchGrid"></div>
+          <div class="notice">Katalog awal ditampilkan berdasarkan daftar produk yang tersedia. Detail ukuran, stok, dan pemesanan dikonfirmasi bersama admin.</div>
+        </section>
+
+        <section class="page" id="tour">
+          <div class="welcome">
+            <div><div class="eyebrow">EXPLORE MOROCCO</div><h1>Morocco Tour</h1><p>Rencanakan perjalanan bersama Nusabia Tour.</p></div>
+          </div>
+          <div class="tour-intro">
+            <span class="eyebrow">TRAVEL WITH A STORY</span>
+            <h2>Temukan Maroko, bukan sekadar mengunjunginya.</h2>
+            <p>Setiap paket Nusabia dirancang untuk mengenalkan sisi Maroko yang berbeda: kota-kota imperial, jejak sejarah, lanskap pegunungan, hingga malam di hamparan Sahara. Kenali gambaran perjalanan dan fasilitasnya terlebih dahulu, lalu diskusikan langsung dengan tim Nusabia.</p>
+          </div>
+          <div class="tour-grid" id="tourGrid"></div>
+          <div class="notice">Harga dikonsultasikan langsung dengan Nusabia karena dapat menyesuaikan hotel, jumlah peserta, dan kebutuhan perjalanan.</div>
+        </section>
+
+        <section class="page" id="account">
+          <div class="welcome">
+            <div><div class="eyebrow">PERSONAL SPACE</div><h1>Akun &amp; aktivitas</h1><p>Kelola profil lokal dan lihat permintaan yang tercatat pada browser ini.</p></div>
+          </div>
+          <div class="grid-2">
+            <div class="surface">
+              <h3>Profil pengguna</h3>
+              <p class="sub">Informasi akun lokal pada browser ini.</p>
+              <div id="accountProfile" class="empty">Kamu belum masuk.</div>
+              <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+                <button class="btn primary" onclick="openLogin()">Masuk / Daftar</button>
+                <button class="btn secondary" onclick="logout()">Keluar</button>
+              </div>
+            </div>
+            <div class="surface">
+              <h3>Riwayat aktivitas</h3>
+              <p class="sub">Aktivitas yang tersimpan di perangkat ini.</p>
+              <div id="accountHistory" class="empty">Belum ada aktivitas.</div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <span>© 2026 PU Pedia · Rekonstruksi v3.0</span>
+        <b>by Medinfo PPI Maroko × PU Pedia</b>
+      </footer>
+    </div>
+  </div>
+
+  <div class="tour-modal-back" id="tourModal" role="dialog" aria-modal="true" aria-labelledby="tourModalTitle" onclick="if(event.target===this)closeTourModal()">
+    <div class="tour-modal">
+      <div class="tour-modal-head">
+        <div><div class="eyebrow">NUSABIA TOUR · PAKET PERJALANAN</div><h2 id="tourModalTitle">Detail paket</h2></div>
+        <button class="tour-close" onclick="closeTourModal()" aria-label="Tutup detail paket">×</button>
+      </div>
+      <div class="tour-slides" id="tourSlides"></div>
+      <div class="tour-controls">
+        <button class="btn secondary" id="tourPrev" onclick="tourSlide(-1)">← Kembali</button>
+        <div class="slide-dots" id="tourDots"></div>
+        <span class="slide-count" id="tourCount">1 / 5</span>
+        <button class="btn primary" id="tourNext" onclick="tourSlide(1)">Lanjut →</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="login-overlay" id="loginOverlay" role="dialog" aria-modal="true" aria-labelledby="loginTitle" onclick="if(event.target===this)closeLogin()">
+    <div class="login-box">
+      <button class="close-login" onclick="closeLogin()" aria-label="Tutup modal akun">×</button>
+      <div class="login-brand">
+        <div class="logo">PU</div>
+        <div><b style="color:var(--ink)">PU Pedia</b><small style="display:block;font-size:11px;color:var(--muted)">AKUN PENGGUNA</small></div>
+      </div>
+      <h2 id="loginTitle">Selamat datang!</h2>
+      <p>Masuk atau buat akun lokal untuk menyimpan catatan aktivitas di browser ini.</p>
+      <div class="login-tabs">
+        <button id="tabLogin" class="active" onclick="setAuthMode('login')">Masuk</button>
+        <button id="tabRegister" onclick="setAuthMode('register')">Daftar akun</button>
+      </div>
+      <div id="authName" class="field" style="display:none"><label for="authFullName">Nama lengkap</label><input id="authFullName" placeholder="Nama kamu"></div>
+      <div class="field"><label for="authEmail">Email</label><input id="authEmail" type="email" placeholder="nama@email.com"></div>
+      <div class="field"><label for="authPassword">Password</label><input id="authPassword" type="password" placeholder="Minimal 6 karakter"></div>
+      <button class="btn primary" style="width:100%" id="authSubmit" onclick="submitAuth()">Masuk ke PU Pedia</button>
+      <div class="login-foot">Mode lokal: data disimpan di browser perangkat ini. Jangan gunakan password asli atau sensitif.</div>
+    </div>
+  </div>
+
+  <div class="modal-back" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="if(event.target===this)closeModal()">
+    <div class="modal">
+      <h3 id="modalTitle">Konfirmasi</h3>
+      <p id="modalText"></p>
+      <div id="modalExtra"></div>
+      <div class="modal-actions">
+        <button class="btn secondary" onclick="closeModal()">Tutup</button>
+        <button class="btn primary" id="modalAction">Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const $ = id => document.getElementById(id);
+
+    let currentPage = 'dashboard';
+    let currentCity = 'Kenitra';
+    let operator = 'boraq';
+    let authMode = 'login';
+    let liveMadRate = 1600;
+    let rateSourceLabel = 'Kurs Referensi Awal';
+
+    let user = JSON.parse(localStorage.getItem('pupedia_user') || 'null');
+    let historyItems = JSON.parse(localStorage.getItem('pupedia_history') || '[]');
+    let cart = JSON.parse(localStorage.getItem('pupedia_cart') || '[]');
+
+    const cityAdmins = {
+      'Kenitra': { admin: 'Nawal', phone: '+212727321424' },
+      'Rabat': { admin: 'Delnizar', phone: '+62852825262638' },
+      'Casablanca': { admin: 'Gisti', phone: '+6281223861878' },
+      'Fes–Meknes': { admin: 'Najhan', phone: '+62895602480103' },
+      'Tetouan–Tanger': { admin: 'Ihsan', phone: '+6281370199600' },
+      'Kota lainnya': { admin: 'Husein', phone: '+212715897952' }
+    };
+
+    const stock = {
+      'Kenitra': [
+        ['Beras lokal', 'Bahan pokok', 14, 15, 'ready'],
+        ['Mi instan', 'Makanan', 5, 10, 'ready'],
+        ['Kecap manis', 'Bumbu', 18, 2, 'low'],
+        ['Kerupuk', 'Makanan', 12, 6, 'ready'],
+        ['Sambal botol', 'Bumbu', 16, 0, 'empty']
+      ],
+      'Rabat': [
+        ['Beras lokal', 'Bahan pokok', 15, 12, 'ready'],
+        ['Mi instan', 'Makanan', 5, 28, 'ready'],
+        ['Kecap manis', 'Bumbu', 18, 4, 'low'],
+        ['Sambal botol', 'Bumbu', 16, 0, 'empty'],
+        ['Minyak goreng', 'Bahan pokok', 22, 7, 'ready']
+      ],
+      'Casablanca': [
+        ['Beras lokal', 'Bahan pokok', 15, 8, 'ready'],
+        ['Mi instan', 'Makanan', 5, 16, 'ready'],
+        ['Bumbu instan', 'Bumbu', 8, 3, 'low'],
+        ['Teh celup', 'Minuman', 10, 0, 'empty']
+      ],
+      'Fes–Meknes': [
+        ['Mi instan', 'Makanan', 6, 9, 'ready'],
+        ['Bumbu instan', 'Bumbu', 8, 1, 'low'],
+        ['Kopi', 'Minuman', 25, 5, 'ready']
+      ],
+      'Tetouan–Tanger': [
+        ['Beras lokal', 'Bahan pokok', 15, 4, 'low'],
+        ['Mi instan', 'Makanan', 5, 12, 'ready'],
+        ['Teh celup', 'Minuman', 10, 7, 'ready']
+      ],
+      'Kota lainnya': [
+        ['Mi instan', 'Makanan', 6, 5, 'ready'],
+        ['Bumbu instan', 'Bumbu', 9, 2, 'low']
+      ]
+    };
+
+    const products = [
+      ['Totebag kanvas PPI Maroko', 'Hitam', 40, '👜'],
+      ['Totebag kanvas PPI Maroko', 'Putih', 35, '👜'],
+      ['Kaos resmi PPI lengan panjang', 'Official PPI', 105, '👕'],
+      ['Kaos resmi PPI lengan pendek', 'Official PPI', 95, '👕'],
+      ['Celana batik hitam', 'Official PPI', 80, '👖'],
+      ['Celana gajah', 'Official PPI', 60, '👖'],
+      ['Kerudung Bergo Hamidah', 'Hitam', 25, '🧕'],
+      ['Kerudung Bergo Hamidah', 'Cream', 25, '🧕'],
+      ['Kerudung Bergo kaos', 'Cream', 27, '🧕'],
+      ['Pashmina Viscose by SFGIANDRA', 'Pashmina', 40, '🧣'],
+      ['Peci hitam Awing', 'Size 6 · tinggi 9', 100, '🧢']
+    ];
+
+    const tours = [
+      {
+        id: 'regular3', name: 'Regular Tour · 3 Hari', route: 'Casablanca · Marrakech · Rabat', icon: '🕌',
+        tagline: 'Tiga hari untuk berkenalan dengan wajah-wajah utama Maroko.',
+        intro: 'Pilihan ringkas untuk merasakan suasana kota besar, warisan budaya, dan atmosfer khas Maroko dalam waktu terbatas.',
+        days: [
+          ['Hari 1 · Casablanca', 'Mengenal Casablanca dengan perpaduan kehidupan modern dan jejak arsitektur bersejarah.'],
+          ['Hari 2 · Marrakech', 'Menyusuri suasana medina, pasar tradisional, dan kekayaan budaya Marrakech.'],
+          ['Hari 3 · Rabat', 'Menutup perjalanan di Rabat dengan suasana yang lebih tenang dan landmark bersejarah.']
+        ],
+        highlights: [
+          ['🏙️', 'Kontras kota', 'Melihat perbedaan karakter Casablanca, Marrakech, dan Rabat.'],
+          ['🧭', 'Waktu efisien', 'Cocok untuk liburan singkat atau kunjungan pertama.'],
+          ['📸', 'Pengalaman beragam', 'Kota modern, medina, dan ibu kota dalam satu rangkaian.'],
+          ['💬', 'Bisa dikonsultasikan', 'Dapat disesuaikan bersama tim tour sesuai kebutuhan.']
+        ],
+        facilities: ['Hotel / akomodasi (konfirmasi paket)', 'Transportasi perjalanan (konfirmasi)', 'Tour guide (konfirmasi)', 'Konsumsi / meals (konfirmasi)', 'Airport pickup (jika termasuk penawaran)'],
+        note: 'Paket perjalanan ringkas menjelajahi kota-kota utama Maroko.'
+      },
+      {
+        id: 'regular5', name: 'Regular Tour · 5 Hari', route: 'Casablanca · Marrakech · Rabat · Fes', icon: '🏛️',
+        tagline: 'Empat kota, lebih banyak ruang untuk memahami sejarah Maroko.',
+        intro: 'Memberi waktu lebih luas untuk menikmati Casablanca, Marrakech, Rabat, serta Fes yang dikenal dengan medina dan tradisi keilmuannya.',
+        days: [
+          ['Hari 1 · Casablanca', 'Memulai perjalanan di Casablanca dan mengenal suasana kota terbesar Maroko.'],
+          ['Hari 2 · Marrakech', 'Menjelajahi atmosfer Marrakech dari kawasan kota lama hingga ruang publiknya.'],
+          ['Hari 3 · Rabat', 'Mengenal Rabat sebagai ibu kota dengan perpaduan pesisir dan peninggalan sejarah.'],
+          ['Hari 4 · Fes', 'Melanjutkan perjalanan ke Fes yang lekat dengan sejarah pendidikan dan kerajinan.'],
+          ['Hari 5 · Penutup perjalanan', 'Penutup dan kepulangan sesuai susunan yang disepakati bersama tim Nusabia.']
+        ],
+        highlights: [
+          ['🏛️', 'Jejak sejarah', 'Mengenal kota-kota penting dalam sejarah Maroko.'],
+          ['🧵', 'Budaya lokal', 'Melihat kehidupan medina dan tradisi kerajinan.'],
+          ['⏳', 'Tempo lebih lega', 'Durasi lima hari memberi ruang lebih luas dibanding paket singkat.'],
+          ['🗺️', 'Empat karakter kota', 'Setiap kota menawarkan suasana dan cerita berbeda.']
+        ],
+        facilities: ['Hotel / akomodasi (konfirmasi paket)', 'Transportasi perjalanan (konfirmasi)', 'Tour guide (konfirmasi)', 'Konsumsi / meals (konfirmasi)', 'Airport pickup (jika termasuk penawaran)']
+      },
+      {
+        id: 'regular7', name: 'Regular Tour · 7 Hari', route: 'Casablanca · Marrakech · Rabat · Fes · Chefchaouen · Tangier', icon: '🌄',
+        tagline: 'Dari kota imperial sampai lanskap biru di utara Maroko.',
+        intro: 'Rute menghubungkan kota-kota besar dan bersejarah dengan Chefchaouen serta Tangier di kawasan utara.',
+        days: [
+          ['Hari 1 · Casablanca', 'Awal perjalanan dan pengenalan suasana Casablanca.'],
+          ['Hari 2 · Marrakech', 'Menyusuri kota Marrakech dan atmosfer medinanya.'],
+          ['Hari 3 · Rabat', 'Mengenal ibu kota Maroko dan landmark bersejarahnya.'],
+          ['Hari 4 · Fes', 'Menjelajahi karakter kota tua Fes dan warisan budayanya.'],
+          ['Hari 5 · Chefchaouen', 'Mengunjungi kota pegunungan dengan lorong dan bangunan bernuansa biru.'],
+          ['Hari 6 · Tangier', 'Mengenal Tangier, kota pesisir di utara Maroko.'],
+          ['Hari 7 · Penutup perjalanan', 'Penutup dan pengaturan kepulangan sesuai itinerary final.']
+        ],
+        highlights: [
+          ['💙', 'Kota biru', 'Menikmati suasana khas Chefchaouen.'],
+          ['🌊', 'Nuansa pesisir utara', 'Mengenal Tangier dan lanskap kawasan utara.'],
+          ['🏰', 'Kota bersejarah', 'Mencakup Fes, Rabat, Marrakech, dan Casablanca.'],
+          ['📷', 'Ragam lanskap', 'Kota besar, medina, pegunungan, dan pesisir.']
+        ],
+        facilities: ['Hotel / akomodasi (konfirmasi paket)', 'Transportasi perjalanan (konfirmasi)', 'Tour guide (konfirmasi)', 'Konsumsi / meals (konfirmasi)', 'Airport pickup (jika termasuk penawaran)']
+      },
+      {
+        id: 'sahara7', name: 'Sahara Desert Tour · 7 Hari', route: 'Atlas Mountains · Ait Ben Haddou · Merzouga', icon: '🐪',
+        tagline: 'Menjelajahi jalan pegunungan hingga bermalam di tengah Sahara.',
+        intro: 'Berfokus pada lanskap alam Maroko bagian selatan: Pegunungan Atlas, Ait Ben Haddou, hingga hamparan pasir Merzouga.',
+        days: [
+          ['Bagian 1 · Pegunungan Atlas', 'Melintasi kawasan Pegunungan Atlas dan melihat perubahan lanskap.'],
+          ['Bagian 2 · Ait Ben Haddou', 'Mengunjungi ksar bersejarah Ait Ben Haddou dengan arsitektur khasnya.'],
+          ['Bagian 3 · Merzouga', 'Menuju Merzouga sebagai gerbang pengalaman gurun Sahara.'],
+          ['Pengalaman Sahara · Camel ride', 'Menunggang unta di kawasan gurun sesuai pengaturan penyedia.'],
+          ['Malam di gurun · Desert camp', 'Menginap di camp gurun sesuai fasilitas yang tercantum di paket.']
+        ],
+        highlights: [
+          ['⛰️', 'Atlas Mountains', 'Bentang pegunungan dan perjalanan lintas lanskap.'],
+          ['🏜️', 'Gurun Sahara', 'Merasakan suasana hamparan pasir Merzouga.'],
+          ['🐪', 'Camel riding', 'Pengalaman berkendara unta di kawasan gurun.'],
+          ['🌌', 'Desert camp', 'Bermalam di kawasan gurun Sahara.']
+        ],
+        facilities: ['Transportasi perjalanan (konfirmasi)', 'Tour guide (konfirmasi)', 'Merzouga desert camp (tercantum)', 'Camel riding (tercantum)', 'Konsumsi / meals (konfirmasi)', 'Hotel di luar camp (konfirmasi)']
+      },
+      {
+        id: 'complete10', name: 'Complete Morocco · 10 Hari', route: 'Kota bersejarah · Sahara · Maroko utara', icon: '🧭',
+        tagline: 'Eksplorasi lebih menyeluruh dari kota-kota bersejarah hingga Sahara.',
+        intro: 'Mencakup kota bersejarah, Sahara, dan kawasan utara. Susunan kota dan urutan harian dimatangkan bersama Nusabia.',
+        days: [
+          ['Fase 1 · Kota bersejarah', 'Mengenal kota-kota utama dan warisan sejarah Maroko.'],
+          ['Fase 2 · Lanskap selatan', 'Perjalanan menuju selatan dengan panorama alam dan titik budaya.'],
+          ['Fase 3 · Pengalaman Sahara', 'Pengalaman gurun seperti Merzouga, camel ride, dan desert camp jika tercakup.'],
+          ['Fase 4 · Kawasan utara', 'Melanjutkan eksplorasi ke wilayah utara Maroko.'],
+          ['Hari 10 · Penutup', 'Penyelesaian perjalanan dan pengaturan kepulangan.']
+        ],
+        highlights: [
+          ['🗺️', 'Cakupan luas', 'Melihat berbagai wajah Maroko dalam satu perjalanan.'],
+          ['🏛️', 'Sejarah dan budaya', 'Ruang lebih panjang untuk mengenal kota bersejarah.'],
+          ['🏜️', 'Alam dan Sahara', 'Kawasan gurun dapat menjadi bagian susunan paket.'],
+          ['🧳', 'Perjalanan panjang', 'Cocok untuk waktu eksplorasi lebih panjang.']
+        ],
+        facilities: ['Hotel / akomodasi (konfirmasi paket)', 'Transportasi perjalanan (konfirmasi)', 'Tour guide (konfirmasi)', 'Konsumsi / meals (konfirmasi)', 'Fasilitas Sahara jika tercantum', 'Airport pickup (jika termasuk)'],
+        note: 'Pastikan urutan kota, durasi singgah, dan daftar fasilitas tertulis sebelum menyepakati paket.'
+      },
+      {
+        id: 'religious5', name: 'Religious Tour · 5 Hari', route: 'Marrakech · Fes', icon: '🕌',
+        tagline: 'Menelusuri warisan keilmuan dan jejak tokoh-tokoh Islam di Maroko.',
+        intro: 'Perjalanan bertema religi dan sejarah Islam di Marrakech dan Fes.',
+        days: [
+          ['Marrakech · Warisan para wali', 'Mengenal konteks sejarah tradisi keagamaan di Marrakech.'],
+          ['Marrakech · Situs religi', 'Kunjungan ke situs religi dan sejarah sesuai itinerary final.'],
+          ['Perjalanan ke Fes', 'Perpindahan menuju Fes sesuai pengaturan transportasi.'],
+          ['Fes · Moulay Idris II', 'Mengenal warisan Moulay Idris II dalam sejarah Islam Maroko.'],
+          ['Fes · Sheikh Ahmad al-Tijani', 'Kunjungan terkait Sheikh Ahmad al-Tijani dan penutup perjalanan.']
+        ],
+        highlights: [
+          ['📚', 'Wisata berkonteks', 'Memahami latar sejarah tempat yang dikunjungi.'],
+          ['🕌', 'Destinasi religi', 'Mengunjungi situs bernilai spiritual dan historis.'],
+          ['🤲', 'Refleksi perjalanan', 'Suasana perjalanan yang lebih tenang dan bermakna.'],
+          ['🧑‍🏫', 'Pendampingan', 'Penjelasan dan pemandu dapat dikonsultasikan dengan penyedia.']
+        ],
+        facilities: ['Transportasi perjalanan (konfirmasi)', 'Tour guide / pendamping (konfirmasi)', 'Hotel / akomodasi (konfirmasi paket)', 'Konsumsi / meals (konfirmasi)', 'Rincian kunjungan situs (konfirmasi)']
+      }
+    ];
+
+    const opData = {
+      boraq: {
+        title: 'Al Boraq · Kereta cepat',
+        desc: 'Kereta cepat (TGV) untuk rute tertentu antarkota utama. Cocok untuk perjalanan yang mengutamakan waktu.',
+        features: ['Jenis: Kereta cepat (TGV)', 'Pengajuan: rute, tanggal, preferensi waktu', 'Konfirmasi: jadwal, tarif, dan ketersediaan melalui admin']
+      },
+      oncf: {
+        title: 'ONCF · Kereta antarkota',
+        desc: 'Layanan kereta antarkota untuk menghubungkan berbagai kota dan titik perjalanan dalam jaringan ONCF.',
+        features: ['Jenis: Kereta antarkota', 'Pengajuan: kota asal, tujuan, tanggal', 'Konfirmasi: jadwal dan kelas yang tersedia melalui admin']
+      },
+      markoub: {
+        title: 'MARKOUB · Bus antarkota',
+        desc: 'Pilihan perjalanan menggunakan bus antarkota. Rute, operator bus, dan fasilitas dikonfirmasi saat pemesanan.',
+        features: ['Jenis: Bus antarkota', 'Pengajuan: kota asal, tujuan, tanggal', 'Konfirmasi: operator, tarif, dan kursi melalui admin']
+      }
+    };
+
+    function esc(s) {
+      return String(s ?? '').replace(/[&<>"']/g, c => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[c]));
+    }
+
+    function waUrl(phone, text) {
+      const digits = String(phone || '').replace(/[^0-9]/g, '');
+      return `https://wa.me/${digits}?text=${encodeURIComponent(text)}`;
+    }
+
+    function navigate(id) {
+      const target = $(id);
+      if (!target) return;
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      target.classList.add('active');
+      currentPage = id;
+
+      document.querySelectorAll('.nav button[data-page]').forEach(b => {
+        b.classList.toggle('active', b.dataset.page === id);
+      });
+
+      const titles = {
+        dashboard: 'Beranda',
+        market: 'PU Market',
+        travel: 'Tiket & Perjalanan',
+        puker: 'PUKER',
+        digital: 'PU-Pay',
+        merch: 'Merchandise',
+        tour: 'Morocco Tour',
+        account: 'Akun & aktivitas'
+      };
+      $('crumb').textContent = titles[id] || id;
+      $('sidebar').classList.remove('open');
+
+      if (id === 'account') renderAccount();
+      if (id === 'puker') setTimeout(() => calcPuker(), 20);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('.nav button[data-page]').forEach(b => {
+      b.addEventListener('click', () => navigate(b.dataset.page));
+    });
+
+    function toggleSidebar() {
+      $('sidebar').classList.toggle('open');
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = $('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+    }
+
+    function modal(title, text, actionLabel = 'Lanjutkan', action = () => {}, extraHtml = '') {
+      $('modalTitle').textContent = title;
+      $('modalText').textContent = text;
+      $('modalExtra').innerHTML = extraHtml;
+      $('modalAction').textContent = actionLabel;
+      $('modalAction').style.display = actionLabel ? 'inline-flex' : 'none';
+      $('modalAction').onclick = () => {
+        const fn = action;
+        closeModal();
+        fn();
+      };
+      $('modal').classList.add('show');
+    }
+
+    function closeModal() {
+      $('modal').classList.remove('show');
+    }
+
+    function addHistory(type, detail) {
+      historyItems.unshift({ type, detail, date: new Date().toLocaleString('id-ID') });
+      historyItems = historyItems.slice(0, 20);
+      localStorage.setItem('pupedia_history', JSON.stringify(historyItems));
+      renderRecent();
+    }
+
+    function renderRecent() {
+      const el = $('recentActivity');
+      if (!historyItems.length) {
+        el.className = 'empty';
+        el.textContent = 'Belum ada aktivitas. Coba jelajahi salah satu layanan.';
+        return;
+      }
+      el.className = 'quick-list';
+      el.innerHTML = historyItems.slice(0, 3).map(x => `
+        <div class="quick-item">
+          <span class="qico">◷</span>
+          <span><b>${esc(x.type)}</b><small>${esc(x.detail)} · ${esc(x.date)}</small></span>
+        </div>
+      `).join('');
+    }
+
+    function openLogin() {
+      $('loginOverlay').classList.add('show');
+      setAuthMode('login');
+    }
+    function closeLogin() {
+      $('loginOverlay').classList.remove('show');
+    }
+    function setAuthMode(m) {
+      authMode = m;
+      $('tabLogin').classList.toggle('active', m === 'login');
+      $('tabRegister').classList.toggle('active', m === 'register');
+      $('authName').style.display = m === 'register' ? 'grid' : 'none';
+      $('authSubmit').textContent = m === 'register' ? 'Buat akun lokal' : 'Masuk ke PU Pedia';
+    }
+    function submitAuth() {
+      const email = $('authEmail').value.trim();
+      const pass = $('authPassword').value;
+      const name = $('authFullName').value.trim();
+      if (!email || !pass || pass.length < 6 || (authMode === 'register' && !name)) {
+        showToast('Lengkapi data. Password minimal 6 karakter.');
+        return;
+      }
+      const saved = JSON.parse(localStorage.getItem('pupedia_user') || 'null');
+      if (authMode === 'register') {
+        user = { name, email };
+        localStorage.setItem('pupedia_user', JSON.stringify(user));
+        addHistory('Akun dibuat', `Profil lokal: ${name}`);
+      } else {
+        if (!saved || saved.email.toLowerCase() !== email.toLowerCase()) {
+          showToast('Akun lokal tidak ditemukan. Silakan daftar terlebih dahulu.');
+          return;
+        }
+        user = saved;
+        addHistory('Masuk akun', `Masuk sebagai ${user.name}`);
+      }
+      updateUser();
+      closeLogin();
+      showToast('Berhasil masuk ke akun lokal.');
+    }
+    function updateUser() {
+      if (user && user.name) {
+        $('userLabel').textContent = user.name.split(' ')[0];
+        $('userSub').textContent = 'Akun lokal aktif';
+        $('avatar').textContent = user.name.split(' ').map(x => x[0]).slice(0, 2).join('').toUpperCase();
+      } else {
+        $('userLabel').textContent = 'Pengunjung';
+        $('userSub').textContent = 'Masuk ke akun';
+        $('avatar').textContent = 'GU';
+      }
+    }
+    function logout() {
+      user = null;
+      localStorage.removeItem('pupedia_user');
+      updateUser();
+      renderAccount();
+      showToast('Kamu telah keluar dari akun lokal.');
+    }
+    function renderAccount() {
+      $('accountProfile').innerHTML = user
+        ? `<div style="display:flex;gap:12px;align-items:center;text-align:left">
+            <div class="avatar" style="width:46px;height:46px;font-size:15px">${esc(user.name.slice(0, 1).toUpperCase())}</div>
+            <div><b>${esc(user.name)}</b><div style="font-size:12px;color:var(--muted)">${esc(user.email)}</div><span class="pill blue" style="margin-top:6px">Akun lokal</span></div>
+          </div>`
+        : 'Kamu belum masuk.';
+
+      $('accountHistory').innerHTML = historyItems.length
+        ? historyItems.map(x => `<div class="quick-item"><span class="qico">◷</span><span><b>${esc(x.type)}</b><small>${esc(x.detail)} · ${esc(x.date)}</small></span></div>`).join('')
+        : 'Belum ada aktivitas.';
+    }
+
+    function renderCities() {
+      $('cityCards').innerHTML = Object.keys(cityAdmins).map(c => {
+        const items = stock[c] || [];
+        const readyCount = items.filter(x => x[3] > 0).length;
+        const adminName = cityAdmins[c].admin;
+        return `<button class="city-card ${c === currentCity ? 'active' : ''}" onclick="setCity(${JSON.stringify(c)})">
+          <b>${esc(c)}</b>
+          <small>Admin: ${esc(adminName)}</small>
+          <span>${readyCount} produk tersedia</span>
+        </button>`;
+      }).join('');
+    }
+
+    function setCity(c) {
+      currentCity = c;
+      renderCities();
+      $('stockHeading').textContent = 'Stok tersedia · ' + c;
+      $('stockSub').textContent = `Admin wilayah: ${cityAdmins[c].admin} · ${cityAdmins[c].phone}`;
+      renderStock();
+    }
+
+    function renderStock() {
+      const q = ($('marketSearch').value || '').toLowerCase();
+      const f = $('stockFilter').value;
+      const rows = (stock[currentCity] || []).filter(x =>
+        x[0].toLowerCase().includes(q) || x[1].toLowerCase().includes(q)
+      ).filter(x => {
+        if (f === 'ready') return x[3] > 0 && x[4] === 'ready';
+        if (f === 'low') return x[3] > 0 && x[4] === 'low';
+        return true;
+      });
+
+      if (!rows.length) {
+        $('stockRows').innerHTML = '<tr><td colspan="6" class="empty">Produk tidak ditemukan pada filter ini.</td></tr>';
+        return;
+      }
+
+      $('stockRows').innerHTML = rows.map(item => {
+        const [name, cat, price, qty] = item;
+        const isOut = qty <= 0;
+        const isLow = qty > 0 && qty <= 4;
+        const badge = isOut
+          ? '<span class="pill danger">Habis</span>'
+          : isLow
+            ? '<span class="pill warn">Stok terbatas</span>'
+            : '<span class="pill">Ready stock</span>';
+
+        const waMsg = `Halo Admin ${cityAdmins[currentCity].admin} (${currentCity}), saya ingin menanyakan ketersediaan stok "${name}".`;
+        const waHref = waUrl(cityAdmins[currentCity].phone, waMsg);
+
+        return `<tr>
+          <td><b>${esc(name)}</b></td>
+          <td>${esc(cat)}</td>
+          <td><b>${esc(price)} MAD</b></td>
+          <td>${esc(qty)} unit</td>
+          <td>${badge}</td>
+          <td style="white-space:nowrap">
+            <button class="btn primary small-btn" ${isOut ? 'disabled' : ''} onclick="addMarketToCart(${JSON.stringify(name)}, ${Number(price)}, ${Number(qty)}, ${JSON.stringify(currentCity)})">+ Keranjang</button>
+            <a class="btn soft small-btn" href="${esc(waHref)}" target="_blank" rel="noopener noreferrer" onclick="addHistory('PU Market', ${JSON.stringify(name + ' · ' + currentCity)})">WA Admin</a>
+          </td>
+        </tr>`;
+      }).join('');
+    }
+
+    function addMarketToCart(name, price, maxQty, city) {
+      if (maxQty <= 0) {
+        showToast('Stok produk ini sedang habis.');
+        return;
+      }
+      const existing = cart.find(i => i.kind === 'market' && i.name === name && i.city === city);
+      if (existing) {
+        if (existing.qty >= maxQty) {
+          showToast(`Maksimal ${maxQty} unit sesuai stok tersedia.`);
+          return;
+        }
+        existing.qty += 1;
+      } else {
+        cart.push({ kind: 'market', name, price, city, maxQty, icon: '🛒', qty: 1 });
+      }
+      saveCart();
+      showToast(`${name} (${city}) masuk ke keranjang.`);
+    }
+
+    function renderMerch() {
+      const q = ($('merchSearch')?.value || '').toLowerCase();
+      const list = products.filter(p => (p[0] + ' ' + p[1]).toLowerCase().includes(q));
+      if (!list.length) {
+        $('merchGrid').innerHTML = '<div class="surface empty" style="grid-column:1/-1">Merchandise tidak ditemukan.</div>';
+        return;
+      }
+      $('merchGrid').innerHTML = list.map(p => {
+        const [name, variant, price, icon] = p;
+        return `<article class="surface product">
+          <div class="product-art">${esc(icon)}<span class="pill blue stock">Katalog</span></div>
+          <div class="product-body">
+            <h3>${esc(name)}</h3>
+            <p>${esc(variant)}</p>
+            <div class="product-bottom">
+              <span class="price">${esc(price)} MAD</span>
+              <button class="btn primary small-btn" onclick="addMerchToCart(${JSON.stringify(name + ' (' + variant + ')')}, ${Number(price)}, ${JSON.stringify(icon)})">+ Keranjang</button>
+            </div>
+          </div>
+        </article>`;
+      }).join('');
+    }
+
+    function addMerchToCart(name, price, icon) {
+      const existing = cart.find(i => i.kind === 'merch' && i.name === name);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ kind: 'merch', name, price, city: 'Merchandise PPI', icon, qty: 1 });
+      }
+      saveCart();
+      showToast(`${name} masuk ke keranjang.`);
+    }
+
+    function saveCart() {
+      localStorage.setItem('pupedia_cart', JSON.stringify(cart));
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const badge = $('cartBadge');
+      const totalItems = cart.reduce((s, i) => s + i.qty, 0);
+      badge.textContent = totalItems;
+      badge.classList.toggle('show', totalItems > 0);
+    }
+
+    function openCartModal() {
+      let extraHtml = '';
+      if (!cart.length) {
+        extraHtml = '<div class="empty">Keranjang belanja masih kosong. Pilih produk dari PU Market atau Merchandise.</div>';
+      } else {
+        let totalMAD = 0;
+        const rows = cart.map((item, idx) => {
+          const sub = (item.price || 0) * item.qty;
+          totalMAD += sub;
+          return `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)">
+            <div>
+              <b>${esc(item.name)}</b> <small style="color:var(--muted)">(${esc(item.city)})</small>
+              <div style="font-size:11px;color:var(--muted)">${esc(item.price)} MAD × ${esc(item.qty)} = <b>${esc(sub)} MAD</b></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;flex:none">
+              <button class="btn soft small-btn" onclick="changeCartQty(${idx}, -1)">-</button>
+              <b>${esc(item.qty)}</b>
+              <button class="btn soft small-btn" onclick="changeCartQty(${idx}, 1)">+</button>
+              <button class="btn secondary small-btn" style="color:var(--red)" onclick="removeCartItem(${idx})" aria-label="Hapus item">✕</button>
+            </div>
+          </div>`;
+        }).join('');
+
+        extraHtml = `
+          <div style="max-height:240px;overflow:auto">${rows}</div>
+          <div class="field" style="margin-top:12px">
+            <label for="cartBuyerName">Nama &amp; catatan singkat (opsional)</label>
+            <input id="cartBuyerName" placeholder="Contoh: Budi · Kenitra, ukuran L">
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;padding-top:6px">
+            <span>Total Estimasi:</span>
+            <b style="color:var(--blue);font-size:16px">${esc(totalMAD)} MAD</b>
+          </div>
+        `;
+      }
+
+      modal(
+        '🛒 Keranjang Belanja',
+        'Periksa daftar item sebelum menghubungi admin melalui WhatsApp:',
+        cart.length ? 'Lanjut ke WhatsApp Admin' : '',
+        checkoutCartWA,
+        extraHtml
+      );
+    }
+
+    function changeCartQty(idx, delta) {
+      const item = cart[idx];
+      if (!item) return;
+      const nextQty = item.qty + delta;
+      if (nextQty <= 0) {
+        cart.splice(idx, 1);
+      } else if (item.kind === 'market' && item.maxQty && nextQty > item.maxQty) {
+        showToast(`Maksimal ${item.maxQty} unit sesuai stok.`);
+        return;
+      } else {
+        item.qty = nextQty;
+      }
+      saveCart();
+      openCartModal();
+    }
+
+    function removeCartItem(idx) {
+      cart.splice(idx, 1);
+      saveCart();
+      openCartModal();
+    }
+
+    function checkoutCartWA() {
+      if (!cart.length) return;
+      const note = ($('cartBuyerName')?.value || '').trim();
+      const firstMarketCity = cart.find(i => i.kind === 'market')?.city;
+      const targetCity = firstMarketCity || currentCity;
+      const admin = cityAdmins[targetCity] || cityAdmins['Kenitra'];
+
+      let totalMAD = 0;
+      const lines = cart.map(i => {
+        const sub = (i.price || 0) * i.qty;
+        totalMAD += sub;
+        return `- ${i.name} [${i.city}] x${i.qty} (${sub} MAD)`;
+      });
+
+      const msg = [
+        `Halo Admin ${admin.admin} (${targetCity}), saya ingin menanyakan pesanan melalui PU Pedia:`,
+        ...lines,
+        `Total estimasi: ${totalMAD} MAD`,
+        note ? `Catatan: ${note}` : ''
+      ].filter(Boolean).join('\n');
+
+      addHistory('Checkout Keranjang', `${cart.length} item (${totalMAD} MAD) · Admin ${admin.admin}`);
+      window.open(waUrl(admin.phone, msg), '_blank', 'noopener,noreferrer');
+      showToast('Membuka WhatsApp admin...');
+    }
+
+    function selectOperator(o) {
+      operator = o;
+      document.querySelectorAll('.operator').forEach(x => x.classList.remove('selected'));
+      $('op-' + o).classList.add('selected');
+      renderOperatorDetail();
+    }
+
+    function renderOperatorDetail() {
+      const d = opData[operator];
+      $('operatorDetail').innerHTML = `
+        <h3>${esc(d.title)}</h3>
+        <p class="sub">${esc(d.desc)}</p>
+        <div class="detail-list">
+          ${d.features.map(x => `<div class="detail-row">✓ <span>${esc(x)}</span></div>`).join('')}
+        </div>
+        <button class="btn primary" onclick="showBooking()">Lanjutkan permintaan tiket →</button>
+      `;
+    }
+
+    function showBooking() {
+      const d = opData[operator];
+      const formHtml = `
+        <div class="form-grid" style="margin-top:10px">
+          <div class="field"><label for="bName">Nama lengkap</label><input id="bName" placeholder="Nama kamu"></div>
+          <div class="field"><label for="bPhone">Nomor WhatsApp</label><input id="bPhone" placeholder="+212 / +62"></div>
+          <div class="field"><label for="bFrom">Kota asal</label><input id="bFrom" placeholder="Contoh: Kenitra"></div>
+          <div class="field"><label for="bTo">Kota tujuan</label><input id="bTo" placeholder="Contoh: Rabat"></div>
+          <div class="field"><label for="bDate">Tanggal</label><input id="bDate" type="date"></div>
+          <div class="field"><label for="bTime">Waktu preferensi</label><input id="bTime" type="time"></div>
+        </div>
+      `;
+
+      modal(
+        'Permintaan Tiket Perjalanan',
+        `Moda: ${d.title}. Lengkapi detail perjalanan untuk dikirim ke WhatsApp admin.`,
+        'Kirim ke WhatsApp Admin',
+        () => {
+          const n = $('bName').value.trim();
+          const p = $('bPhone').value.trim();
+          const f = $('bFrom').value.trim();
+          const t = $('bTo').value.trim();
+          const date = $('bDate').value;
+          const time = $('bTime').value;
+          if (!n || !p || !f || !t || !date) {
+            showToast('Lengkapi nama, nomor WA, asal, tujuan, dan tanggal.');
+            setTimeout(showBooking, 150);
+            return;
+          }
+          const admin = cityAdmins[f] || cityAdmins[currentCity] || cityAdmins['Kenitra'];
+          const msg = [
+            `Halo Admin ${admin.admin}, saya ingin menanyakan info tiket perjalanan:`,
+            `- Layanan: ${d.title}`,
+            `- Nama: ${n} (${p})`,
+            `- Rute: ${f} -> ${t}`,
+            `- Tanggal: ${date}${time ? ' pukul ' + time : ''}`
+          ].join('\n');
+
+          addHistory('Tiket & Perjalanan', `${d.title}: ${f} -> ${t} (${date})`);
+          window.open(waUrl(admin.phone, msg), '_blank', 'noopener,noreferrer');
+        },
+        formHtml
+      );
+    }
+
+    function digitalRequest() {
+      const type = $('dType').value;
+      const num = $('dNumber').value.trim();
+      const amt = $('dAmount').value.trim();
+      if (!num || !amt) {
+        showToast('Lengkapi nomor/kode dan nominal kebutuhan.');
+        return;
+      }
+      const admin = cityAdmins[currentCity] || cityAdmins['Kenitra'];
+      const msg = [
+        `Halo Admin ${admin.admin}, saya ingin mengajukan layanan digital PU-Pay:`,
+        `- Layanan: ${type}`,
+        `- Nomor/Kode: ${num}`,
+        `- Kebutuhan: ${amt}`
+      ].join('\n');
+
+      modal(
+        'Konfirmasi Permintaan PU-Pay',
+        `${type}\nNomor/kode: ${num}\nKebutuhan: ${amt}\n\nLanjutkan ke WhatsApp admin untuk konfirmasi harga dan metode pembayaran.`,
+        'Kirim ke WhatsApp Admin',
+        () => {
+          addHistory('PU-Pay', `${type} · ${amt}`);
+          window.open(waUrl(admin.phone, msg), '_blank', 'noopener,noreferrer');
+        }
+      );
+    }
+
+    function calcPuker() {
+      const dir = $('pDirection').value;
+      const v = Math.max(0, Number($('pTarget').value) || 0);
+      const rate = liveMadRate > 0 ? liveMadRate : 1600;
+
+      let out, eq, bigText;
+      if (dir === 'mad-idr') {
+        const madNeeded = v / rate;
+        out = madNeeded.toLocaleString('id-ID', { maximumFractionDigits: 2 }) + ' MAD';
+        eq = `Rp ${v.toLocaleString('id-ID')} ÷ ${rate.toLocaleString('id-ID')} (${rateSourceLabel})`;
+        bigText = `Rp ${v.toLocaleString('id-ID')} <small>target terima</small>`;
+      } else {
+        const idrNeeded = Math.round(v * rate);
+        out = 'Rp ' + idrNeeded.toLocaleString('id-ID');
+        eq = `${v.toLocaleString('id-ID')} MAD × ${rate.toLocaleString('id-ID')} (${rateSourceLabel})`;
+        bigText = `${v.toLocaleString('id-ID')} MAD <small>target terima</small>`;
+      }
+
+      $('pResult').textContent = out;
+      $('pEquation').textContent = eq;
+      $('chartBig').innerHTML = bigText;
+      drawCharts(v, dir);
+    }
+
+    function formatShortNominal(val) {
+      if (val >= 1000000) return (val / 1000000).toLocaleString('id-ID', { maximumFractionDigits: 1 }) + 'jt';
+      if (val >= 1000) return Math.round(val / 1000).toLocaleString('id-ID') + 'rb';
+      return String(Math.round(val));
+    }
+
+    function drawCharts(v, dir) {
+      const c = $('exchangeChart');
+      if (!c) return;
+      const ctx = c.getContext('2d');
+      const rect = c.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const dpr = window.devicePixelRatio || 1;
+      c.width = rect.width * dpr;
+      c.height = rect.height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const w = rect.width;
+      const h = rect.height;
+      ctx.clearRect(0, 0, w, h);
+
+      ctx.strokeStyle = 'rgba(255,255,255,0.16)';
+      ctx.lineWidth = 1;
+      for (let i = 1; i <= 3; i++) {
+        const y = (h * i) / 4;
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(w, y);
+        ctx.stroke();
+      }
+
+      const baseVal = v > 0 ? v : 1000;
+      const steps = [0.2, 0.4, 0.6, 0.8, 1];
+      const pts = steps.map((ratio, i) => ({
+        x: (i / (steps.length - 1)) * (w - 28) + 14,
+        y: h - 16 - ratio * (h - 36)
+      }));
+
+      const grad = ctx.createLinearGradient(0, 0, 0, h);
+      grad.addColorStop(0, 'rgba(169, 208, 255, 0.42)');
+      grad.addColorStop(1, 'rgba(169, 208, 255, 0)');
+      ctx.beginPath();
+      pts.forEach((p, i) => (i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)));
+      ctx.lineTo(pts[pts.length - 1].x, h);
+      ctx.lineTo(pts[0].x, h);
+      ctx.closePath();
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      ctx.beginPath();
+      pts.forEach((p, i) => (i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)));
+      ctx.strokeStyle = '#ffd45a';
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+
+      pts.forEach(p => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 3.5, 0, Math.PI * 2);
+        ctx.fillStyle = '#fff';
+        ctx.fill();
+      });
+
+      const b = $('barChart');
+      if (!b) return;
+      const bc = b.getContext('2d');
+      const br = b.getBoundingClientRect();
+      if (!br.width || !br.height) return;
+      b.width = br.width * dpr;
+      b.height = br.height * dpr;
+      bc.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const bw = br.width;
+      const bh = br.height;
+      bc.clearRect(0, 0, bw, bh);
+
+      const isDark = document.body.classList.contains('dark');
+      const labelColor = isDark ? '#a6b5cc' : '#5c6b82';
+      const vals = steps.map(k => baseVal * k);
+      const barW = Math.min(48, bw / 9);
+      const gap = (bw - steps.length * barW) / (steps.length + 1);
+
+      vals.forEach((n, i) => {
+        const ratio = (i + 1) / steps.length;
+        const ht = Math.max(12, ratio * (bh - 34));
+        const x = gap + (barW + gap) * i;
+        const y = bh - 22 - ht;
+
+        const gr = bc.createLinearGradient(0, y, 0, bh - 22);
+        gr.addColorStop(0, '#2868d7');
+        gr.addColorStop(1, '#79a9f7');
+        bc.fillStyle = gr;
+        bc.beginPath();
+        bc.roundRect(x, y, barW, ht, 6);
+        bc.fill();
+
+        const disp = dir === 'mad-idr'
+          ? 'Rp ' + formatShortNominal(n)
+          : formatShortNominal(n) + ' MAD';
+        bc.fillStyle = labelColor;
+        bc.font = '11px system-ui, sans-serif';
+        bc.textAlign = 'center';
+        bc.fillText(disp, x + barW / 2, bh - 6);
+      });
+    }
+
+    function pukerConsult() {
+      const v = Number($('pTarget').value);
+      if (!v || v <= 0) {
+        showToast('Masukkan nominal target terlebih dahulu.');
+        return;
+      }
+      const dir = $('pDirection').value;
+      const admin = cityAdmins['Kota lainnya'];
+      const arahLabel = dir === 'mad-idr' ? 'Terima Rupiah (IDR)' : 'Terima Dirham (MAD)';
+      const msg = [
+        `Halo Admin ${admin.admin} (PUKER), saya ingin konsultasi penukaran mata uang:`,
+        `- Kebutuhan: ${arahLabel}`,
+        `- Nominal target: ${v.toLocaleString('id-ID')}`,
+        `- Kurs referensi saat ini: 1 MAD ≈ Rp${liveMadRate.toLocaleString('id-ID')}`
+      ].join('\n');
+
+      modal(
+        'Konsultasi PUKER',
+        `${arahLabel}\nNominal target: ${v.toLocaleString('id-ID')}\n\nKurs akhir dan biaya transaksi dikonfirmasi langsung oleh admin.`,
+        'Kirim ke WhatsApp Admin',
+        () => {
+          addHistory('PUKER', `${arahLabel} · ${v.toLocaleString('id-ID')}`);
+          window.open(waUrl(admin.phone, msg), '_blank', 'noopener,noreferrer');
+        }
+      );
+    }
+
+    async function fetchLiveRate() {
+      try {
+        const res = await fetch('https://open.er-api.com/v6/latest/MAD');
+        const data = await res.json();
+        if (data && data.rates && data.rates.IDR) {
+          liveMadRate = Math.round(data.rates.IDR);
+          rateSourceLabel = 'Kurs Tengah API';
+          $('rateBadge').textContent = `Kurs Tengah API: 1 MAD ≈ Rp${liveMadRate.toLocaleString('id-ID')}`;
+          calcPuker();
+          return;
+        }
+      } catch (_) {}
+      rateSourceLabel = 'Kurs Referensi Awal';
+      $('rateBadge').textContent = `Kurs Referensi: 1 MAD ≈ Rp${liveMadRate.toLocaleString('id-ID')}`;
+      calcPuker();
+    }
+
+    let activeTourIndex = 0;
+    let activeTourSlide = 0;
+
+    function renderTours() {
+      $('tourGrid').innerHTML = tours.map((t, i) => {
+        const daysMatch = t.name.match(/(\d+)\s*Hari/i);
+        const daysCount = daysMatch ? daysMatch[1] : t.days.length;
+        const shortTag = t.name.split('·')[0].trim();
+        return `<article class="surface tour-card">
+          <div class="tour-art">${esc(t.icon)}<span class="pill blue" style="position:absolute;left:12px;top:12px">${esc(shortTag)}</span></div>
+          <div class="product-body">
+            <span class="pill blue">${esc(daysCount)} hari</span>
+            <h3 style="margin-top:9px">${esc(t.name)}</h3>
+            <p>${esc(t.tagline)}</p>
+            <p style="margin-top:8px;color:var(--muted)">📍 ${esc(t.route)}</p>
+            <button class="btn soft" style="width:100%;margin-top:12px" onclick="tourDetail(${i})">Jelajahi paket <span>→</span></button>
+          </div>
+        </article>`;
+      }).join('');
+    }
+
+    function tourDetail(i) {
+      activeTourIndex = i;
+      activeTourSlide = 0;
+      renderTourSlides();
+      $('tourModal').classList.add('show');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeTourModal() {
+      $('tourModal').classList.remove('show');
+      document.body.style.overflow = '';
+    }
+
+    function tourSlide(step) {
+      const totalSlides = 5;
+      activeTourSlide = Math.max(0, Math.min(totalSlides - 1, activeTourSlide + step));
+      renderTourSlides();
+    }
+
+    function goTourSlide(i) {
+      activeTourSlide = i;
+      renderTourSlides();
+    }
+
+    function renderTourSlides() {
+      const t = tours[activeTourIndex];
+      const daysMatch = t.name.match(/(\d+)\s*Hari/i);
+      const daysCount = daysMatch ? daysMatch[1] : t.days.length;
+
+      const slides = [
+        `<div class="tour-slide">
+          <div class="tour-cover">
+            <div>
+              <span class="hero-tag">NUSABIA TOUR · ${esc(daysCount)} HARI</span>
+              <h3>${esc(t.name)}</h3>
+              <p>${esc(t.tagline)}</p>
+              <p style="margin-top:10px">📍 ${esc(t.route)}</p>
+            </div>
+            <span class="big-emoji">${esc(t.icon)}</span>
+          </div>
+          <div style="margin-top:16px">
+            <div class="eyebrow">GAMBARAN PAKET</div>
+            <h3 class="slide-title">Perjalanan yang punya cerita.</h3>
+            <p class="slide-lead">${esc(t.intro)}</p>
+            <div class="benefit-grid">
+              <div class="benefit-card"><span>🧭</span><div><b>Rute terarah</b><p>Gambaran destinasi membantu memahami karakter rute sebelum konsultasi.</p></div></div>
+              <div class="benefit-card"><span>💬</span><div><b>Bisa dikonsultasikan</b><p>Sesuaikan jumlah peserta, waktu, dan detail perjalanan bersama Nusabia.</p></div></div>
+            </div>
+          </div>
+        </div>`,
+        `<div class="tour-slide">
+          <div class="eyebrow">GAMBARAN PERJALANAN</div>
+          <h3 class="slide-title">Rute dan pengalaman</h3>
+          <p class="slide-lead">Susunan detail harian final dikonfirmasi bersama tim Nusabia.</p>
+          <div class="itinerary">
+            ${t.days.map(d => `<div class="day-card"><b>${esc(d[0])}</b><p>${esc(d[1])}</p></div>`).join('')}
+          </div>
+        </div>`,
+        `<div class="tour-slide">
+          <div class="eyebrow">SOROTAN PERJALANAN</div>
+          <h3 class="slide-title">Nilai utama paket ini</h3>
+          <p class="slide-lead">Gambaran pengalaman yang menjadi fokus pada paket perjalanan ini.</p>
+          <div class="benefit-grid">
+            ${t.highlights.map(x => `<div class="benefit-card"><span>${esc(x[0])}</span><div><b>${esc(x[1])}</b><p>${esc(x[2])}</p></div></div>`).join('')}
+          </div>
+        </div>`,
+        `<div class="tour-slide">
+          <div class="eyebrow">FASILITAS PAKET</div>
+          <h3 class="slide-title">Hal yang perlu dipastikan</h3>
+          <p class="slide-lead">Ketersediaan fasilitas dapat menyesuaikan jumlah peserta dan penawaran akhir.</p>
+          <div class="facility-list">
+            ${t.facilities.map(x => `<div class="facility">${esc(x)}</div>`).join('')}
+          </div>
+          ${t.note ? `<div class="tour-alert">⚠️ ${esc(t.note)}</div>` : ''}
+          <div class="tour-alert">Harga dikonsultasikan langsung agar rincian akomodasi, transportasi, dan biaya jelas.</div>
+        </div>`,
+        `<div class="tour-slide">
+          <div class="tour-cover" style="min-height:150px">
+            <div>
+              <span class="hero-tag">LANGKAH SELANJUTNYA</span>
+              <h3>Sudah cocok dengan rutenya?</h3>
+              <p>Hubungi Nusabia untuk membahas detail itinerary dan penawaran.</p>
+            </div>
+            <span class="big-emoji">✈️</span>
+          </div>
+          <div style="margin-top:16px" class="surface">
+            <h3>Konsultasi langsung dengan Nusabia</h3>
+            <p class="slide-lead" style="margin-top:6px">Sampaikan paket <b>${esc(t.name)}</b>, jumlah peserta, rencana tanggal, dan kebutuhan khusus.</p>
+            <div class="detail-list">
+              <div class="detail-row">💬 <span>WhatsApp: +212 634 030 075</span></div>
+              <div class="detail-row">✉️ <span>nusabiatour@gmail.com</span></div>
+              <div class="detail-row">◎ <span>@nusabiatour · nusabiatour.com</span></div>
+            </div>
+            <button class="btn primary" onclick="consultTour()">Konsultasi via WhatsApp →</button>
+          </div>
+        </div>`
+      ];
+
+      $('tourModalTitle').textContent = t.name;
+      $('tourSlides').innerHTML = slides.map((s, idx) =>
+        s.replace('class="tour-slide"', `class="tour-slide ${idx === activeTourSlide ? 'active' : ''}"`)
+      ).join('');
+      $('tourDots').innerHTML = slides.map((_, idx) =>
+        `<button class="slide-dot ${idx === activeTourSlide ? 'active' : ''}" onclick="goTourSlide(${idx})" aria-label="Slide ${idx + 1}"></button>`
+      ).join('');
+      $('tourCount').textContent = `${activeTourSlide + 1} / ${slides.length}`;
+      $('tourPrev').disabled = activeTourSlide === 0;
+
+      const isLast = activeTourSlide === slides.length - 1;
+      $('tourNext').textContent = isLast ? 'Selesai' : 'Lanjut →';
+      $('tourNext').onclick = isLast ? closeTourModal : () => tourSlide(1);
+    }
+
+    function consultTour() {
+      const t = tours[activeTourIndex];
+      addHistory('Morocco Tour', t.name);
+      const msg = `Assalamu'alaikum Nusabia, saya ingin konsultasi paket ${t.name}. Rute: ${t.route}. Mohon informasi itinerary final, fasilitas, harga, dan ketersediaan tanggal. Terima kasih.`;
+      window.open(waUrl('212634030075', msg), '_blank', 'noopener,noreferrer');
+      showToast('Membuka WhatsApp Nusabia...');
+    }
+
+    function initParticles() {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const c = $('particles');
+      if (reduced || !c) return;
+
+      const ctx = c.getContext('2d');
+      let pts = [];
+      let rafId = null;
+
+      function resize() {
+        const dpr = window.devicePixelRatio || 1;
+        c.width = window.innerWidth * dpr;
+        c.height = window.innerHeight * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const count = Math.min(36, Math.floor(window.innerWidth / 28));
+        pts = Array.from({ length: count }, () => ({
+          x: Math.random() * window.innerWidth,
+          y: Math.random() * window.innerHeight,
+          r: Math.random() * 1.6 + 0.6,
+          v: Math.random() * 0.2 + 0.06,
+          a: Math.random() * 0.2 + 0.06
+        }));
+      }
+
+      function frame() {
+        if (document.hidden) {
+          rafId = null;
+          return;
+        }
+        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        pts.forEach(p => {
+          p.y -= p.v;
+          if (p.y < -6) {
+            p.y = window.innerHeight + 6;
+            p.x = Math.random() * window.innerWidth;
+          }
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(62, 119, 205, ${p.a})`;
+          ctx.fill();
+        });
+        rafId = requestAnimationFrame(frame);
+      }
+
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && !rafId) {
+          rafId = requestAnimationFrame(frame);
+        }
+      });
+
+      resize();
+      window.addEventListener('resize', resize);
+      rafId = requestAnimationFrame(frame);
+    }
+
+    function toggleTheme() {
+      const dark = document.body.classList.toggle('dark');
+      localStorage.setItem('pupedia_theme', dark ? 'dark' : 'light');
+      $('themeToggle').textContent = dark ? '☀' : '☾';
+      if ($('puker')?.classList.contains('active')) calcPuker();
+      showToast(dark ? 'Mode gelap aktif' : 'Mode terang aktif');
+    }
+
+    function initTheme() {
+      const saved = localStorage.getItem('pupedia_theme');
+      if (saved === 'dark') document.body.classList.add('dark');
+      $('themeToggle').textContent = document.body.classList.contains('dark') ? '☀' : '☾';
+    }
+
+    function enterPupedia() {
+      $('welcomeOverlay').classList.add('hide');
+      sessionStorage.setItem('pupedia_welcomed', '1');
+    }
+
+    function initWelcome() {
+      if (sessionStorage.getItem('pupedia_welcomed') === '1') {
+        $('welcomeOverlay').classList.add('hide');
+      }
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        closeTourModal();
+        closeModal();
+        closeLogin();
+      }
+      if ($('tourModal').classList.contains('show')) {
+        if (e.key === 'ArrowRight') tourSlide(1);
+        if (e.key === 'ArrowLeft') tourSlide(-1);
+      }
+    });
+
+    initTheme();
+    initWelcome();
+    renderCities();
+    setCity('Kenitra');
+    renderMerch();
+    renderTours();
+    renderOperatorDetail();
+    renderRecent();
+    updateUser();
+    updateCartUI();
+    calcPuker();
+    fetchLiveRate();
+    initParticles();
+  </script>
+</body>
+</html>
